@@ -1,0 +1,50 @@
+
+WITH RAW_CANONICAL_POSITION AS
+(
+	SELECT *
+	FROM {{ref("STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION")}}
+),
+POST_CANONICAL_POSITION AS 
+(
+	SELECT * 
+	FROM {{ref("STG__TRANSFORM_V_POST_TRANSFORM_CANONICAL_POSITION")}}
+),
+PORTFOLIOS_IDS AS 
+(
+	SELECT DISTINCT EXT_ACCT_CODE , EXT_PARTY, EXT_TYPE FROM {{ref("STG__CORE_V_ADC_PORTFOLIOS_IDS")}}
+),
+RESULT AS
+(
+        SELECT
+            --RAW_CANONICAL_POSITION.CLIENT_ID EXPECTED_VALUE ,
+            'X' + isnull(RAW_CANONICAL_POSITION.CURRENCY,'') + isnull(LEFT(ISSUER_TICKER.ISSUER_TICKER,5),'')  EXPECTED_VALUE,
+            POST_CANONICAL_POSITION.CLIENT_ID AS TEST_COLUMN
+        FROM
+            RAW_CANONICAL_POSITION
+        JOIN
+            POST_CANONICAL_POSITION ON
+            RAW_CANONICAL_POSITION.POSITION_ID=POST_CANONICAL_POSITION.POSITION_ID and
+            RAW_CANONICAL_POSITION.[SOURCE]=POST_CANONICAL_POSITION.[SOURCE]
+        JOIN
+            {{ref("INT__001_VENDOR_POSITION_ISSUER_TICKER")}} ISSUER_TICKER ON 
+            POST_CANONICAL_POSITION.[SOURCE]= ISSUER_TICKER.[SOURCE] AND
+            POST_CANONICAL_POSITION.UNIQUE_KEY= ISSUER_TICKER.UNIQUE_KEY AND
+            POST_CANONICAL_POSITION.SOURCE_FILE_NAME=ISSUER_TICKER.SOURCE_FILE_NAME
+        WHERE
+            ISNULL(RAW_CANONICAL_POSITION.CASH_CD_INSTMT_TYPE ,'') ='CASHCASH'and
+            isnull(RAW_CANONICAL_POSITION.TICKER,'') = '' 
+           /*
+            From Spec
+            For Investment manager Cash (i.e. if TICKER field is unmapped / blank / null in the Source Adapter spec)
+            Look up the source account id using the logic defined in the spec.
+            I have built a mapping table INT__001_VENDOR_POSITION_ISSUER_TICKER join the raw data on to this mapping file and it shouild give you the ticker
+
+            */
+
+
+)
+SELECT DISTINCT *
+FROM
+    RESULT
+WHERE
+        TEST_COLUMN <> EXPECTED_VALUE

@@ -1,0 +1,10 @@
+with STG__CORE_V_ADC_PORTFOLIO_IDS AS
+(
+    SELECT * 
+    FROM
+        
+        {{ source("CORE", 'V_ADC_PORTFOLIO_IDS') }}
+)
+SELECT *
+FROM 
+    STG__CORE_V_ADC_PORTFOLIO_IDS

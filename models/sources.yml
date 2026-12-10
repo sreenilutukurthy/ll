@@ -1,0 +1,61 @@
+version: 2
+sources:
+  - name: RAW
+    database: 'uk-sy-blkal-meta_data-asd'
+    schema: RAW
+    tables:
+      - name: V_PRE_TRANSFORM_CANONICAL_SECURITY # Raw table in your database
+        description: "Contains pre transform canonical security"
+      - name: V_PRE_TRANSFORM_CANONICAL_POSITION # Raw table in your database
+        description: "Contains pre transform canonical position"
+      - name: V_PRE_TRANSFORM_CANONICAL_PRICE # Raw table in your database
+        description: "Contains pre transform canonical price"
+      - name: V_PRE_TRANSFORM_CANONICAL_SECURITY_CASH # Raw table in your database
+        description: "Contains pre transform canonical security cash"
+      - name: V_PRE_TRANSFORM_CANONICAL_SECURITY_COMBINED # Raw table in your database
+        description: "Contains pre transform canonical security combined"             
+      - name: V_ADC_SECURITY_IDENTIFIER # Raw table in your database
+        description: "Contains pre transform canonical security combined"
+      - name: V_PRE_TRANSFORM_CANONICAL_FX_POSITION                                        
+  - name: TRANSFORM  # 👈 A unique name for your new source block
+    database: 'uk-sy-blkal-meta_data-asd'
+    schema: TRANSFORM        # 👈 Points dbt to your TRANSFORM database schema
+    tables:
+      - name: T_VENDOR_POSITION
+        description: "Contains transform vendor positions"
+      - name: T_VENDOR_SECURITY
+        description: "Add a description of this table here"
+      - name: T_VENDOR_PRICE
+        description: "Add a description of this table here"        
+      - name: V_VENDOR_SECURITY
+        description: "Add a description of this table here"
+      - name: V_VENDOR_POSITION
+        description: "Add a description of this table here"        
+      - name: V_POST_TRANSFORM_CANONICAL_POSITION
+        description: "Add a description of this table here"    
+      - name: V_POST_TRANSFORM_CANONICAL_SECURITY
+        description: "Add a description of this table here"
+      - name: V_POST_TRANSFORM_CANONICAL_PRICE
+        description: "Add a description of this table here"            
+  - name: CORE        
+    database: 'uk-sy-blkal-meta_data-asd'
+    schema: CORE        # 👈 Points dbt to your CORE database schema
+    tables:
+      - name: V_ADC_SECURITY_IDENTIFIER
+        description: "Contains security identifier information"
+      - name: V_ADC_PORTFOLIO_IDS
+        description: "Contains security identifier information"  
+      - name: V_ADC_PORTFOLIO   
+        description: "Contains security identifier information"     
+  - name: REF        
+    database: 'uk-sy-blkal-meta_data-asd'
+    schema: REF        # 👈 Points dbt to your CORE database schema
+    tables:
+      - name: ENUMERATION_MAPPING
+        description: "Contains security identifier information"        
+  - name: TESTING        
+    database: 'uk-sy-blkal-meta_data-asd'
+    schema: TESTING        # 👈 Points dbt to your CORE database schema
+    tables:
+      - name: VENDOR
+        description: "Contains security identifier information"              

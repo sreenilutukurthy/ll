@@ -1,0 +1,10 @@
+with STG__RAW_V_PRE_TRANSFORM_CANONICAL_PRICE AS
+(
+    SELECT * 
+    FROM
+        {{ source("RAW", 'V_PRE_TRANSFORM_CANONICAL_PRICE') }}
+    {{source_filter()}}
+)
+SELECT *
+FROM 
+    STG__RAW_V_PRE_TRANSFORM_CANONICAL_PRICE

@@ -1,0 +1,43 @@
+WITH BASE_DATA AS 
+(
+    SELECT DISTINCT * FROM {{ref("STG__CORE_V_ADC_SECURITY_IDENTIFIER")}}
+),
+ISIN_MAPPED_CLIENT AS 
+(
+    SELECT 
+        *, 
+        'ISIN' AS MAPPED_ON
+    FROM 
+        BASE_DATA
+    WHERE 
+        SEDOL IS NULL AND 
+        CUSIP IS NULL AND
+        ISIN IS NOT NULL AND
+        CLIENT_ID IS NOT NULL
+),
+ISIN_DUPS AS 
+(
+    SELECT 
+        ISIN
+    FROM 
+        ISIN_MAPPED_CLIENT
+    GROUP BY 
+        ISIN
+    HAVING COUNT(DISTINCT CLIENT_ID) > 1
+),
+ISIN_MAPPED_CLIENT_FINAL AS 
+(
+    SELECT * 
+    FROM 
+        ISIN_MAPPED_CLIENT
+    WHERE
+        ISIN NOT IN 
+        (
+            SELECT ISIN FROM ISIN_DUPS
+
+        ) 
+
+)
+SELECT *
+FROM
+    ISIN_MAPPED_CLIENT_FINAL
