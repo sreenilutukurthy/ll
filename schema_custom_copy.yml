@@ -1,0 +1,442 @@
+version: 2
+models:
+  - name: STG__TRANSFORM_V_VENDOR_SECURITY
+    description: Validate vendor security
+    columns:
+      - name: CLIENT_ID
+        tests:
+          - not_in _source:
+              config:
+                tags: id30001
+      - name: CUSIP
+        tests:
+          - not_in _source:
+              config:
+                tags: id30002
+      - name: PRIVATE_CUSIP
+        tests:
+          - not_in _source:
+              config:
+                tags: id30003
+      - name: ISIN
+        tests:
+          - not_in _source:
+              config:
+                tags: id30004
+      - name: SEDOL
+        tests:
+          - not_in _source:
+              config:
+                tags: id30005
+      - name: PRIVATE_SEDOL
+        tests:
+          - not_in _source:
+              config:
+                tags: id30006
+      - name: CLIENT_SEC_TYPE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30007
+      - name: DESC_INSTMT
+        tests:
+          - not_in _source:
+              config:
+                tags: id30008
+      - name: ISSUE_COUNTRY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30009
+      - name: CURRENCY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30010
+      - name: COUP_FREQ
+        tests:
+          - not_in _source:
+              config:
+                tags: id30011
+      - name: COUPON
+        tests:
+          - not_in _source:
+              config:
+                tags: id30012
+      - name: CPN_TYPE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30013
+      - name: ACCRUAL_DT
+        tests:
+          - not_in _source:
+              config:
+                tags: id30014
+      - name: MATURITY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30015
+      - name: TICKER
+        tests:
+          - not_in _source:
+              config:
+                tags: id30016
+      - name: PRICE_IN_PCT
+        tests:
+          - not_in _source:
+              config:
+                tags: id30017
+      - name: DATE_CONV
+        tests:
+          - not_in _source:
+              config:
+                tags: id30018
+      - name: AMORTIZING
+        tests:
+          - not_in _source:
+              config:
+                tags: id30019
+      - name: ISSUER
+        tests:
+          - not_in _source:
+              config:
+                tags: id30020
+      - name: ISSUER_LEI
+        tests:
+          - not_in _source:
+              config:
+                tags: id30021
+      - name: PUT_CALL
+        tests:
+          - not_in _source:
+              config:
+                tags: id30022
+      - name: INDEX_NAME
+        tests:
+          - not_in _source:
+              config:
+                tags: id30023
+      - name: SPREAD
+        tests:
+          - not_in _source:
+              config:
+                tags: id30024
+      - name: MUNI_FUNDING
+        tests:
+          - not_in _source:
+              config:
+                tags: id30025
+      - name: CONVERTIBLE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30026
+      - name: COUP_PAY_DATE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30027
+      - name: PMT_ADJUST_METH
+        tests:
+          - not_in _source:
+              config:
+                tags: id30028
+      - name: ISSUE_DATE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30029
+      - name: DATE_CONV_RCV
+        tests:
+          - not_in _source:
+              config:
+                tags: id30030
+      - name: DAY_CONV_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30031
+      - name: EXCHANGE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30032
+      - name: IRS_TYPE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30033
+      - name: PMT_ADJ_METH_RCV
+        tests:
+          - not_in _source:
+              config:
+                tags: id30034
+      - name: INITIAL_COUPON_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30035
+      - name: POS_DATE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30036
+      - name: OPTION_STRIKE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30037
+      - name: UNDERLYING_ID
+        tests:
+          - not_in _source:
+              config:
+                tags: id30038
+      - name: COUP_FREQ_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30039
+      - name: COUP_FREQ_RCV
+        tests:
+          - not_in _source:
+              config:
+                tags: id30040
+      - name: CURRENCY_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30041
+      - name: CURRENCY_RCV
+        tests:
+          - not_in _source:
+              config:
+                tags: id30042
+      - name: EFFECTIVE_DATE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30043
+      - name: FIXED_RATE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30044
+      - name: INDEX_NAME_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30045
+      - name: INDEX_NAME_RCV
+        tests:
+          - not_in _source:
+              config:
+                tags: id30046
+      - name: PAY_LEG
+        tests:
+          - not_in _source:
+              config:
+                tags: id30047
+      - name: POS_FACE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30048
+      - name: REC_LEG
+        tests:
+          - not_in _source:
+              config:
+                tags: id30049
+      - name: TRD_COUNTERPARTY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30050
+      - name: RESET_FREQUENCY_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30051
+      - name: SPREAD_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30052
+      - name: SPREAD_REC
+        tests:
+          - not_in _source:
+              config:
+                tags: id30053
+      - name: PMT_CAL_PAY
+        tests:
+          - not_in _source:
+              config:
+                tags: id30054
+      - name: SOURCE
+        tests:
+          - not_in _source:
+              config:
+                tags: id30055
+      - name: SOURCE_FILE_NAME
+        tests:
+          - not_in _source:
+              config:
+                tags: id30056
+  - name: STG__TRANSFORM_V_POST_TRANSFORM_CANONICAL_POSITION
+    description: Validate canonical position
+    columns:
+      - name: CLIENT_SEC_TYPE
+        tests:
+          - position_direct_mapping:
+              source_column: CLIENT_SEC_TYPE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: SEC_CURRENCY
+        tests:
+          - position_direct_mapping:
+              source_column: CURRENCY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: SOURCE_ACCOUNT_ID
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE_ACCOUNT_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: POS_DATE
+        tests:
+          - position_direct_mapping:
+              source_column: POS_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: POS_FACE
+        tests:
+          - position_direct_mapping:
+              source_column: POS_FACE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: MKT_PRICE
+        tests:
+          - position_direct_mapping:
+              source_column: MKT_PRICE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: MKT_VALUE_LOCAL
+        tests:
+          - position_direct_mapping:
+              source_column: MKT_VALUE_LOCAL
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: ACCRUED_INT
+        tests:
+          - position_direct_mapping:
+              source_column: ACCRUED_INT
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: MKT_VALUE_BASE
+        tests:
+          - position_direct_mapping:
+              source_column: MKT_VALUE_BASE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: BASE_CURRENCY
+        tests:
+          - position_direct_mapping:
+              source_column: BASE_CURRENCY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: BOOK_DATE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: BOOK_FX_RATE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_FX_RATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: BOOK_PRICE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_PRICE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: BOOK_TYPE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_TYPE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: BOOK_VALUE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_VALUE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: SOURCE_PORTFOLIO_NAME
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE_PORTFOLIO_NAME
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: SOURCE
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: POSITION_ID
+        tests:
+          - position_direct_mapping:
+              source_column: POSITION_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: LOT_ID
+        tests:
+          - position_direct_mapping:
+              source_column: LOT_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: SOURCE_FILE_NAME
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE_FILE_NAME
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: UNIQUE_KEY
+        tests:
+          - position_direct_mapping:
+              source_column: UNIQUE_KEY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: ROW_NUM
+        tests:
+          - position_direct_mapping:
+              source_column: ROW_NUM
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001

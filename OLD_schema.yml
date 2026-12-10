@@ -1,0 +1,221 @@
+version: 2
+
+models:
+  - name: STG__TRANSFORM_T_VENDOR_SECURITY  # 👈 Your model's SQL filename (without .sql)
+    description: "Checking all client id are populated"
+    columns:
+      - name: CLIENT_ID              
+        tests:
+          - not_null:
+              config:
+                tags: "ado_id_security_noncacsh_length_00000"               # 👈 The generic dbt test
+          - varchar_length:
+              max_length: 60
+              tags: "ado_id_security_noncacsh_length_00001"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10001"
+      # - name: MAPPED_CLIENT
+      #   description: "The unique identifier for the client"
+      #   tests:
+      #     - varchar_length:
+      #         max_length: 60
+      #         tags: "ado_id_security_noncacsh_length_00002"
+      #     - is_varchar:
+      #         tags: "ado_id_security_noncacsh_dtype_10002"
+      - name: CUSIP              
+        tests:
+          - varchar_length:
+              max_length: 9
+              tags: "ado_id_security_noncacsh_length_00003"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10003"              
+      - name: PRIVATE_CUSIP              
+        tests:
+          - varchar_length:
+              max_length: 9
+              tags: "ado_id_security_noncacsh_length_00004"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10004"             
+      - name: ISIN              
+        tests:
+          - varchar_length:
+              max_length: 20
+              tags: "ado_id_security_noncacsh_length_00005"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10005"              
+      - name: SEDOL              
+        tests:
+          - varchar_length:
+              max_length: 7
+              tags: "ado_id_security_noncacsh_length_00006"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10006"              
+      - name: PRIVATE_SEDOL              
+        tests:
+          - varchar_length:
+              max_length: 7
+              tags: "ado_id_security_noncacsh_length_00007"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10007"              
+      - name: CLIENT_SEC_TYPE              
+        tests:
+          - varchar_length:
+              max_length: 20
+              tags: "ado_id_security_noncacsh_length_00008"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10009"                 
+      - name: DESC_INSTMT              
+        tests:
+          - varchar_length:
+              max_length: 255
+              tags: "ado_id_security_noncacsh_length_00009"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10010"     
+      # - name: ISSUE_COUNTRY              
+      #   tests:
+      #     - varchar_length:
+      #         max_length: 2
+      #         tags: "ado_id_security_noncacsh_length_00010"
+          # - is_varchar:
+          #     tags: "ado_id_security_noncacsh_dtype_10011"           
+      # - name: RISK_COUNTRY              
+      #   tests:
+      #     - varchar_length:
+      #         max_length: 2
+      #         tags: "ado_id_security_noncacsh_length_00011"
+          # - is_varchar:
+          #     tags: "ado_id_security_noncacsh_dtype_10013"           
+      - name: CURRENCY              
+        tests:
+          - varchar_length:
+              max_length: 3
+              tags: "ado_id_security_noncacsh_length_00012"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10014"                         
+      - name: COUP_FREQ              
+        tests:
+          - varchar_length:
+              max_length: 1
+              tags: "ado_id_security_noncacsh_length_000013"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10015"                   
+      - name: TICKER              
+        tests:
+          - varchar_length:
+              max_length: 16
+              tags: "ado_id_security_noncacsh_length_00014"
+      - name: PRICE_IN_PCT              
+        tests:
+          - varchar_length:
+              max_length: 1
+              tags: "ado_id_security_noncacsh_length_00015"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10023"                
+      - name: CONVERTIBLE              
+        tests:
+          - varchar_length:
+              max_length: 1
+              tags: "ado_id_security_noncacsh_length_00016"
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10035"     
+      - name: SECURITY_ID_TYPE              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10008"     
+      - name: CD_INSTMT_TYPE              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10009"     
+      - name: PRIN_FREQ              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10016"    
+      - name: COUPON              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10017"
+      - name: CPN_TYPE              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10018"
+      - name: ACCRUAL_DT              
+        tests:
+          - is_date:
+              tags: "ado_id_security_noncacsh_dtype_10019"
+      - name: ISSUE_SIZE              
+        tests:
+          - is_float:
+              tags: "ado_id_security_noncacsh_dtype_10020"         
+      - name: MATURITY              
+        tests:
+          - is_date:
+              tags: "ado_id_security_noncacsh_dtype_10021"
+      - name: TICKER              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10022"    
+      - name: DATE_CONV              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10024"    
+      - name: REGISTRATION              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10025"    
+      - name: DEFAULT_STATUS              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10026"    
+      - name: AMORTIZING              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10027"    
+      - name: ISSUER              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10028"  
+      - name: ISSUER_LEI              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10029"  
+      - name: FACTOR              
+        tests:
+          - is_float:
+              tags: "ado_id_security_noncacsh_dtype_10030"  
+      - name: PUT_CALL              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10031"  
+      - name: INDEX_NAME              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10032"                
+      - name: SPREAD              
+        tests:
+          - is_float:
+              tags: "ado_id_security_noncacsh_dtype_10033"                              
+      - name: MUNI_FUNDING              
+        tests:
+          - is_varchar:
+              tags: "ado_id_security_noncacsh_dtype_10034"     
+      - name: COUP_PAY_DATE              
+        tests:
+          - is_date:
+              tags: "ado_id_security_noncacsh_dtype_10036"                                      
+      - name: PMT_ADJUST_METH              
+        tests:
+          - is_date:
+              tags: "ado_id_security_noncacsh_dtype_10036"                                                    
+
+# MUNI_FUNDING
+# CONVERTIBLE
+# COUP_PAY_DATE
+# PMT_ADJUST_METH
+# ISSUE_DATE
+# DATE_CONV_RCV
+# DAY_CONV_PAY
+# EXCHANGE
+# IRS_TYPE
+# PMT_ADJ_METH_RCV
+# INITIAL_COUPON_PAY
+# FIRST_RESET_DATE

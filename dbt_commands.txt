@@ -1,0 +1,8 @@
+dbt run --vars '{"vendor": "MAP"}'
+dbt run 
+dbt run --select STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION --vars '{"vendor": "MAP"}'
+dbt compile --select
+dbt compile --select STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION --vars '{"vendor": "MAP"}' 
+dbt test --select 
+
+dbt debug

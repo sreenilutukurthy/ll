@@ -1,0 +1,1741 @@
+version: 2
+models:
+  - name: STG__TRANSFORM_V_POST_TRANSFORM_CANONICAL_SECURITY
+    description: Validate vendor security
+    columns:
+      - name: CD_INSTMT_TYPE
+        tests:
+          - mapping_cd_instmt_type:
+              # Nest macro-specific parameters under arguments
+              arguments:
+                source_column: CD_INSTMT_TYPE
+                source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+                lov_mapping: STG__REF_ENUMERATION_MAPPING
+              # Nest tags and required model dependencies under the test config
+              config:
+                tags: id10
+                dependencies:
+                  - ref('STG__REF_ENUMERATION_MAPPING')
+                  - ref('STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY')
+  - name: STG__TRANSFORM_T_VENDOR_SECURITY
+    description: Validate vendor security
+    columns:
+      - name: CLIENT_ID
+        tests:
+          - not_in_source:
+              source_column: CLIENT_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30001
+      - name: CUSIP
+        tests:
+          - not_in_source:
+              source_column: CUSIP
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30002
+      - name: PRIVATE_CUSIP
+        tests:
+          - not_in_source:
+              source_column: PRIVATE_CUSIP
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30003
+      - name: ISIN
+        tests:
+          - not_in_source:
+              source_column: ISIN
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30004
+      - name: SEDOL
+        tests:
+          - not_in_source:
+              source_column: SEDOL
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30005
+      - name: PRIVATE_SEDOL
+        tests:
+          - not_in_source:
+              source_column: SEDOL
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30006
+      - name: CLIENT_SEC_TYPE
+        tests:
+          - not_in_source:
+              source_column: CLIENT_SEC_TYPE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30007
+      - name: DESC_INSTMT
+        tests:
+          - not_in_source:
+              source_column: DESC_INSTMT
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30008
+      - name: ISSUE_COUNTRY
+        tests:
+          - not_in_source:
+              source_column: COUNTRY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30009
+      - name: CURRENCY
+        tests:
+          - not_in_source:
+              source_column: CURRENCY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30010
+      - name: COUP_FREQ
+        tests:
+          - not_in_source:
+              source_column: COUP_FREQ
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30011
+      - name: COUPON
+        tests:
+          - not_in_source:
+              source_column: COUPON
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30012
+      - name: CPN_TYPE
+        tests:
+          - not_in_source:
+              source_column: CPN_TYPE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30013
+      - name: ACCRUAL_DT
+        tests:
+          - not_in_source:
+              source_column: ACCRUAL_DT
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30014
+      - name: MATURITY
+        tests:
+          - not_in_source:
+              source_column: MATURITY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30015
+      - name: TICKER
+        tests:
+          - not_in_source:
+              source_column: TICKER
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30016
+      - name: PRICE_IN_PCT
+        tests:
+          - not_in_source:
+              source_column: PRICE_IN_PCT
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30017
+      - name: DATE_CONV
+        tests:
+          - not_in_source:
+              source_column: DATE_CONV
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30018
+      - name: AMORTIZING
+        tests:
+          - not_in_source:
+              source_column: AMORTIZING
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30019
+      - name: ISSUER
+        tests:
+          - not_in_source:
+              source_column: ISSUER
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30020
+      - name: ISSUER_LEI
+        tests:
+          - not_in_source:
+              source_column: ISSUER_LEI
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30021
+      - name: PUT_CALL
+        tests:
+          - not_in_source:
+              source_column: PUT_CALL
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30022
+      - name: INDEX_NAME
+        tests:
+          - not_in_source:
+              source_column: INDEX_NAME
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30023
+      - name: SPREAD
+        tests:
+          - not_in_source:
+              source_column: SPREAD
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30024
+      - name: MUNI_FUNDING
+        tests:
+          - not_in_source:
+              source_column: MUNI_FUNDING
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30025
+      - name: CONVERTIBLE
+        tests:
+          - not_in_source:
+              source_column: CONVERTIBLE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30026
+      - name: COUP_PAY_DATE
+        tests:
+          - not_in_source:
+              source_column: COUP_PAY_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30027
+      - name: PMT_ADJUST_METH
+        tests:
+          - not_in_source:
+              source_column: PMT_ADJUST_METH_RCV
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30028
+      - name: ISSUE_DATE
+        tests:
+          - not_in_source:
+              source_column: ISSUE_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30029
+      - name: DATE_CONV_RCV
+        tests:
+          - not_in_source:
+              source_column: DATE_CONV_RCV
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30030
+      - name: DAY_CONV_PAY
+        tests:
+          - not_in_source:
+              source_column: DAY_CONV_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30031
+      - name: EXCHANGE
+        tests:
+          - not_in_source:
+              source_column: EXCHANGE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30032
+      - name: IRS_TYPE
+        tests:
+          - not_in_source:
+              source_column: IRS_TYPE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30033
+      - name: PMT_ADJ_METH_RCV
+        tests:
+          - not_in_source:
+              source_column: PMT_ADJ_METH_RCV
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30034
+      - name: INITIAL_COUPON_PAY
+        tests:
+          - not_in_source:
+              source_column: INITIAL_COUPON_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30035
+      - name: POS_DATE
+        tests:
+          - not_in_source:
+              source_column: POS_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30036
+      - name: OPTION_STRIKE
+        tests:
+          - not_in_source:
+              source_column: OPTION_STRIKE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30037
+      - name: UNDERLYING_ID
+        tests:
+          - not_in_source:
+              source_column: UNDERLYING_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30038
+      - name: COUP_FREQ_PAY
+        tests:
+          - not_in_source:
+              source_column: COUP_FREQ_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30039
+      - name: COUP_FREQ_RCV
+        tests:
+          - not_in_source:
+              source_column: COUP_FREQ_RCV
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30040
+      - name: CURRENCY_PAY
+        tests:
+          - not_in_source:
+              source_column: CURRENCY_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30041
+      - name: CURRENCY_RCV
+        tests:
+          - not_in_source:
+              source_column: CURRENCY_RCV
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30042
+      - name: EFFECTIVE_DATE
+        tests:
+          - not_in_source:
+              source_column: EFFECTIVE_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30043
+      - name: FIXED_RATE
+        tests:
+          - not_in_source:
+              source_column: FIXED_RATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30044
+      - name: INDEX_NAME_PAY
+        tests:
+          - not_in_source:
+              source_column: INDEX_NAME_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30045
+      - name: INDEX_NAME_RCV
+        tests:
+          - not_in_source:
+              source_column: INDEX_NAME_RCV
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30046
+      - name: PAY_LEG
+        tests:
+          - not_in_source:
+              source_column: PAY_LEG
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30047
+      - name: POS_FACE
+        tests:
+          - not_in_source:
+              source_column: POS_FACE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30048
+      - name: REC_LEG
+        tests:
+          - not_in_source:
+              source_column: REC_LEG
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30049
+      - name: TRD_COUNTERPARTY
+        tests:
+          - not_in_source:
+              source_column: TRD_COUNTERPARTY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30050
+      - name: RESET_FREQUENCY_PAY
+        tests:
+          - not_in_source:
+              source_column: RESET_FREQUENCY_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30051
+      - name: SPREAD_PAY
+        tests:
+          - not_in_source:
+              source_column: SPREAD_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30052
+      - name: SPREAD_REC
+        tests:
+          - not_in_source:
+              source_column: SPREAD_REC
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30053
+      - name: PMT_CAL_PAY
+        tests:
+          - not_in_source:
+              source_column: PMT_CAL_PAY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30054
+      - name: SOURCE
+        tests:
+          - not_in_source:
+              source_column: SOURCE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30055
+      - name: SOURCE_FILE_NAME
+        tests:
+          - not_in_source:
+              source_column: SOURCE_FILE_NAME
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_SECURITY
+              config:
+                tags: id30056
+  - name: STG__TRANSFORM_T_VENDOR_POSITION
+    description: Validate vendor position
+    columns:
+      - name: POS_DATE
+        tests:
+          - is_date:
+              tags: id0140
+      - name: BOOK_DATE
+        tests:
+          - is_date:
+              tags: id0147
+      - name: MATURITY
+        tests:
+          - is_date:
+              tags: id0160
+      - name: TRD_SETTLE_DATE
+        tests:
+          - is_date:
+              tags: id0165
+      - name: TRD_TRADE_DATE
+        tests:
+          - is_date:
+              tags: id0166
+      - name: POS_CUR_PAR
+        tests:
+          - is_float:
+              tags: id0139
+      - name: POS_FACE
+        tests:
+          - is_float:
+              tags: id0141
+      - name: MKT_PRICE
+        tests:
+          - is_float:
+              tags: id0142
+      - name: MKT_VALUE_LOCAL
+        tests:
+          - is_float:
+              tags: id0143
+      - name: ACCRUED_INT
+        tests:
+          - is_float:
+              tags: id0144
+      - name: MKT_VALUE_BASE
+        tests:
+          - is_float:
+              tags: id0145
+      - name: BOOK_FX_RATE
+        tests:
+          - is_float:
+              tags: id0148
+      - name: BOOK_PRICE
+        tests:
+          - is_float:
+              tags: id0149
+      - name: BOOK_VALUE
+        tests:
+          - is_float:
+              tags: id0151
+      - name: TRD_PRINCIPAL
+        tests:
+          - is_float:
+              tags: id0164
+      - name: CLIENT_SEC_TYPE
+        tests:
+          - is_varchar:
+              tags: id0129
+          - varchar_length:
+              tags: id0106
+              max_length: 60
+      - name: CLIENT_ID
+        tests:
+          - is_varchar:
+              tags: id0130
+          - varchar_length:
+              tags: id0107
+              max_length: 60
+      - name: MAPPED_CLIENT_ID
+        tests:
+          - is_varchar:
+              tags: id0131
+          - varchar_length:
+              tags: id0108
+              max_length: 60
+      - name: CUSIP
+        tests:
+          - is_varchar:
+              tags: id0132
+          - varchar_length:
+              tags: id0109
+              max_length: 9
+      - name: ISIN
+        tests:
+          - is_varchar:
+              tags: id0133
+          - varchar_length:
+              tags: id0110
+              max_length: 20
+      - name: SEDOL
+        tests:
+          - is_varchar:
+              tags: id0134
+          - varchar_length:
+              tags: id0111
+              max_length: 7
+      - name: SEC_CURRENCY
+        tests:
+          - is_varchar:
+              tags: id0135
+          - varchar_length:
+              tags: id0112
+              max_length: 3
+      - name: SEC_DESC
+        tests:
+          - is_varchar:
+              tags: id0136
+          - varchar_length:
+              tags: id0113
+              max_length: 255
+      - name: SOURCE_ACCOUNT_ID
+        tests:
+          - is_varchar:
+              tags: id0137
+          - varchar_length:
+              tags: id0114
+              max_length: 60
+      - name: PORTFOLIO
+        tests:
+          - is_varchar:
+              tags: id0138
+          - varchar_length:
+              tags: id0115
+              max_length: 60
+      - name: BASE_CURRENCY
+        tests:
+          - is_varchar:
+              tags: id0146
+          - varchar_length:
+              tags: id0116
+              max_length: 3
+      - name: BOOK_TYPE
+        tests:
+          - is_varchar:
+              tags: id0150
+          - varchar_length:
+              tags: id0117
+              max_length: 7
+      - name: SECURITY_ID_TYPE
+        tests:
+          - is_varchar:
+              tags: id0152
+          - varchar_length:
+              tags: id0118
+              max_length: 20
+      - name: SOURCE_PORTFOLIO_NAME
+        tests:
+          - is_varchar:
+              tags: id0153
+          - varchar_length:
+              tags: id0119
+              max_length: 255
+      - name: SOURCE
+        tests:
+          - is_varchar:
+              tags: id0154
+          - varchar_length:
+              tags: id0120
+              max_length: 10
+      - name: POSITION_ID
+        tests:
+          - is_varchar:
+              tags: id0155
+          - varchar_length:
+              tags: id0121
+              max_length: 255
+      - name: LOT_ID
+        tests:
+          - is_varchar:
+              tags: id0156
+          - varchar_length:
+              tags: id0122
+              max_length: 255
+      - name: SOURCE_FILE_NAME
+        tests:
+          - is_varchar:
+              tags: id0157
+          - varchar_length:
+              tags: id0123
+              max_length: 255
+      - name: UNIQUE_KEY
+        tests:
+          - is_varchar:
+              tags: id0158
+          - varchar_length:
+              tags: id0124
+              max_length: 255
+      - name: ROW_NUM
+        tests:
+          - is_varchar:
+              tags: id0159
+          - varchar_length:
+              tags: id0125
+              max_length: 255
+      - name: SM_SEC_GROUP
+        tests:
+          - is_varchar:
+              tags: id0161
+          - varchar_length:
+              tags: id0126
+              max_length: 50
+      - name: SM_SEC_TYPE
+        tests:
+          - is_varchar:
+              tags: id0162
+          - varchar_length:
+              tags: id0127
+              max_length: 50
+      - name: TICKER
+        tests:
+          - is_varchar:
+              tags: id0163
+          - varchar_length:
+              tags: id0128
+              max_length: 16
+      - name: TRD_COUNTERPARTY
+        tests:
+          - is_varchar:
+              tags: id0167
+      - name: STRATEGY
+        tests:
+          - is_varchar:
+              tags: id0168
+      - name: NDF_TYPE
+        tests:
+          - is_varchar:
+              tags: id0169
+      - name: TRD_CURRENCY
+        tests:
+          - is_varchar:
+              tags: id0170
+      - name: ANNOUNCE_DT
+        tests:
+          - is_varchar:
+              tags: id0171
+  - name: STG__TRANSFORM_V_POST_TRANSFORM_CANONICAL_SECURITY
+    description: Validate vendor security
+    columns:
+      - name: COUPON
+        tests:
+          - is_float:
+              tags: id0033
+          - is_null_sec_cash:
+              tags: id7010
+      - name: ISSUE_SIZE
+        tests:
+          - is_float:
+              tags: id0036
+          - is_null_sec_cash:
+              tags: id7013
+      - name: FACTOR
+        tests:
+          - is_float:
+              tags: id0046
+          - is_null:
+              tags: id0173
+          - is_null_sec_cash:
+              tags: id7021
+      - name: SPREAD
+        tests:
+          - is_float:
+              tags: id0049
+          - is_null_sec_cash:
+              tags: id7024
+      - name: FIXED_RATE
+        tests:
+          - is_float:
+              tags: id0078
+          - is_null_sec_cash:
+              tags: id7052
+      - name: PAY_NOTIONAL_AMOUNT
+        tests:
+          - is_float:
+              tags: id0082
+          - is_null:
+              tags: id0183
+          - is_null_sec_cash:
+              tags: id7056
+      - name: POS_FACE
+        tests:
+          - is_float:
+              tags: id0083
+          - is_null_sec_cash:
+              tags: id7057
+      - name: RCV_NOTIONAL_AMOUNT
+        tests:
+          - is_float:
+              tags: id0084
+          - is_null:
+              tags: id0184
+          - is_null_sec_cash:
+              tags: id7058
+      - name: SPREAD_PAY
+        tests:
+          - is_float:
+              tags: id0092
+          - is_null_sec_cash:
+              tags: id7066
+      - name: SPREAD_REC
+        tests:
+          - is_float:
+              tags: id0093
+          - is_null_sec_cash:
+              tags: id7067
+      - name: DEFAULT_STATUS
+        tests:
+          - is_null:
+              tags: id0172
+          - is_varchar:
+              tags: id0042
+          - is_null_sec_cash:
+              tags: id7018
+      - name: FIRST_RESET_DATE
+        tests:
+          - is_null:
+              tags: id0174
+          - is_date:
+              tags: id0061
+          - is_null_sec_cash:
+              tags: id7036
+      - name: EXP_MATURITY
+        tests:
+          - is_null:
+              tags: id0175
+          - is_varchar:
+              tags: id0062
+          - is_null_sec_cash:
+              tags: id7037
+      - name: LOANX_ID
+        tests:
+          - is_null:
+              tags: id0176
+          - is_varchar:
+              tags: id0063
+          - is_null_sec_cash:
+              tags: id7038
+      - name: LIN
+        tests:
+          - is_null:
+              tags: id0177
+          - is_varchar:
+              tags: id0064
+          - is_null_sec_cash:
+              tags: id7039
+      - name: FACILITY
+        tests:
+          - is_null:
+              tags: id0178
+          - is_varchar:
+              tags: id0065
+          - is_null_sec_cash:
+              tags: id7040
+      - name: STRUCTURE
+        tests:
+          - is_null:
+              tags: id0179
+          - is_varchar:
+              tags: id0066
+          - is_null_sec_cash:
+              tags: id7041
+      - name: LIEN
+        tests:
+          - is_null:
+              tags: id0180
+          - is_varchar:
+              tags: id0067
+          - is_null_sec_cash:
+              tags: id7042
+      - name: EXERCISE_TYPE
+        tests:
+          - is_null:
+              tags: id0181
+          - is_varchar:
+              tags: id0069
+          - is_null_sec_cash:
+              tags: id7043
+      - name: UNDERLYING_ID_TYPE
+        tests:
+          - is_null:
+              tags: id0182
+          - is_varchar:
+              tags: id0072
+          - is_null_sec_cash:
+              tags: id7046
+      - name: UNDERLYING_TERM
+        tests:
+          - is_null:
+              tags: id0185
+          - is_varchar:
+              tags: id0087
+          - is_null_sec_cash:
+              tags: id7061
+      - name: RESET_FREQUENCY_RCV
+        tests:
+          - is_null:
+              tags: id0186
+          - is_varchar:
+              tags: id0089
+          - is_null_sec_cash:
+              tags: id7063
+      - name: FIRST_RESET_DATE_PAY
+        tests:
+          - is_null:
+              tags: id0187
+          - is_date:
+              tags: id0090
+          - is_null_sec_cash:
+              tags: id7064
+      - name: FIRST_RESET_DATE_REC
+        tests:
+          - is_null:
+              tags: id0188
+          - is_date:
+              tags: id0091
+          - is_null_sec_cash:
+              tags: id7065
+      - name: PMT_CAL_REC
+        tests:
+          - is_null:
+              tags: id0189
+          - is_varchar:
+              tags: id0095
+          - is_null_sec_cash:
+              tags: id7069
+      - name: RED_CODE
+        tests:
+          - is_null:
+              tags: id0190
+          - is_varchar:
+              tags: id0096
+          - is_null_sec_cash:
+              tags: id7070
+      - name: SUB_STAGE
+        tests:
+          - is_null:
+              tags: id0191
+          - is_varchar:
+              tags: id0100
+          - is_null_sec_cash:
+              tags: id7073
+      - name: INV_VEHICLE
+        tests:
+          - is_null:
+              tags: id0192
+          - is_varchar:
+              tags: id0101
+          - is_null_sec_cash:
+              tags: id7074
+      - name: SEC_DESC2
+        tests:
+          - is_null:
+              tags: id0193
+          - is_null_sec_cash:
+              tags: id7075
+      - name: CLIENT_ID
+        tests:
+          - is_varchar:
+              tags: id0017
+          - not_null:
+              config:
+                tags: id0000
+          - varchar_length:
+              tags: id0001
+              max_length: 60
+      - name: MAPPED_CLIENT_ID
+        tests:
+          - is_varchar:
+              tags: id0018
+          - varchar_length:
+              tags: id0002
+              max_length: 60
+      - name: CUSIP
+        tests:
+          - is_varchar:
+              tags: id0019
+          - varchar_length:
+              tags: id0003
+              max_length: 9
+      - name: PRIVATE_CUSIP
+        tests:
+          - is_varchar:
+              tags: id0020
+          - varchar_length:
+              tags: id0004
+              max_length: 9
+          - is_null_sec_cash:
+              tags: id7001
+      - name: ISIN
+        tests:
+          - is_varchar:
+              tags: id0021
+          - varchar_length:
+              tags: id0005
+              max_length: 20
+          - is_null_sec_cash:
+              tags: id7002
+      - name: SEDOL
+        tests:
+          - is_varchar:
+              tags: id0022
+          - varchar_length:
+              tags: id0006
+              max_length: 7
+          - is_null_sec_cash:
+              tags: id7003
+      - name: PRIVATE_SEDOL
+        tests:
+          - is_varchar:
+              tags: id0023
+          - varchar_length:
+              tags: id0007
+              max_length: 7
+          - is_null_sec_cash:
+              tags: id7004
+      - name: SECURITY_ID_TYPE
+        tests:
+          - is_varchar:
+              tags: id0024
+          - is_null_sec_cash:
+              tags: id7005
+      - name: CLIENT_SEC_TYPE
+        tests:
+          - is_varchar:
+              tags: id0025
+          - varchar_length:
+              tags: id0008
+              max_length: 20
+      - name: CD_INSTMT_TYPE
+        tests:
+          - is_varchar:
+              tags: id0026
+      - name: DESC_INSTMT
+        tests:
+          - is_varchar:
+              tags: id0027
+          - varchar_length:
+              tags: id0009
+              max_length: 255
+      - name: ISSUE_COUNTRY
+        tests:
+          - is_varchar:
+              tags: id0028
+          - varchar_length:
+              tags: id0010
+              max_length: 2
+          - is_null_sec_cash:
+              tags: id7006
+      - name: RISK_COUNTRY
+        tests:
+          - is_varchar:
+              tags: id0029
+          - varchar_length:
+              tags: id0011
+              max_length: 2
+          - is_null_sec_cash:
+              tags: id7007
+      - name: CURRENCY
+        tests:
+          - is_varchar:
+              tags: id0030
+          - varchar_length:
+              tags: id0012
+              max_length: 3
+      - name: COUP_FREQ
+        tests:
+          - is_varchar:
+              tags: id0031
+          - varchar_length:
+              tags: id0013
+              max_length: 1
+          - is_null_sec_cash:
+              tags: id7008
+      - name: PRIN_FREQ
+        tests:
+          - is_varchar:
+              tags: id0032
+          - is_null_sec_cash:
+              tags: id7009
+      - name: CPN_TYPE
+        tests:
+          - is_varchar:
+              tags: id0034
+          - is_null_sec_cash:
+              tags: id7011
+      - name: ACCRUAL_DT
+        tests:
+          - is_date:
+              tags: id0035
+          - is_null_sec_cash:
+              tags: id7012
+      - name: MATURITY
+        tests:
+          - is_date:
+              tags: id0037
+          - is_null_sec_cash:
+              tags: id7014
+      - name: TICKER
+        tests:
+          - is_varchar:
+              tags: id0038
+          - varchar_length:
+              tags: id0014
+              max_length: 16
+      - name: PRICE_IN_PCT
+        tests:
+          - is_varchar:
+              tags: id0039
+          - varchar_length:
+              tags: id0015
+              max_length: 1
+          - is_null_sec_cash:
+              tags: id7015
+      - name: DATE_CONV
+        tests:
+          - is_varchar:
+              tags: id0040
+          - is_null_sec_cash:
+              tags: id7016
+      - name: REGISTRATION
+        tests:
+          - is_varchar:
+              tags: id0041
+          - is_null_sec_cash:
+              tags: id7017
+      - name: AMORTIZING
+        tests:
+          - is_varchar:
+              tags: id0043
+          - is_null_sec_cash:
+              tags: id7019
+      - name: ISSUER
+        tests:
+          - is_varchar:
+              tags: id0044
+      - name: ISSUER_LEI
+        tests:
+          - is_varchar:
+              tags: id0045
+          - is_null_sec_cash:
+              tags: id7020
+      - name: PUT_CALL
+        tests:
+          - is_varchar:
+              tags: id0047
+          - is_null_sec_cash:
+              tags: id7022
+      - name: INDEX_NAME
+        tests:
+          - is_varchar:
+              tags: id0048
+          - is_null_sec_cash:
+              tags: id7023
+      - name: MUNI_FUNDING
+        tests:
+          - is_varchar:
+              tags: id0050
+          - is_null_sec_cash:
+              tags: id7025
+      - name: CONVERTIBLE
+        tests:
+          - is_varchar:
+              tags: id0051
+          - varchar_length:
+              tags: id0016
+              max_length: 1
+          - is_null_sec_cash:
+              tags: id7026
+      - name: COUP_PAY_DATE
+        tests:
+          - is_date:
+              tags: id0052
+          - is_null_sec_cash:
+              tags: id7027
+      - name: PMT_ADJUST_METH
+        tests:
+          - is_varchar:
+              tags: id0053
+          - is_null_sec_cash:
+              tags: id7028
+      - name: ISSUE_DATE
+        tests:
+          - is_date:
+              tags: id0054
+          - is_null_sec_cash:
+              tags: id7029
+      - name: DATE_CONV_RCV
+        tests:
+          - is_varchar:
+              tags: id0055
+          - is_null_sec_cash:
+              tags: id7030
+      - name: DAY_CONV_PAY
+        tests:
+          - is_varchar:
+              tags: id0056
+          - is_null_sec_cash:
+              tags: id7031
+      - name: EXCHANGE
+        tests:
+          - is_varchar:
+              tags: id0057
+          - is_null_sec_cash:
+              tags: id7032
+      - name: IRS_TYPE
+        tests:
+          - is_varchar:
+              tags: id0058
+          - is_null_sec_cash:
+              tags: id7033
+      - name: PMT_ADJ_METH_RCV
+        tests:
+          - is_varchar:
+              tags: id0059
+          - is_null_sec_cash:
+              tags: id7034
+      - name: INITIAL_COUPON_PAY
+        tests:
+          - is_varchar:
+              tags: id0060
+          - is_null_sec_cash:
+              tags: id7035
+      - name: POS_DATE
+        tests:
+          - is_date:
+              tags: id0068
+      - name: OPTION_STRIKE
+        tests:
+          - is_varchar:
+              tags: id0070
+          - is_null_sec_cash:
+              tags: id7044
+      - name: UNDERLYING_ID
+        tests:
+          - is_varchar:
+              tags: id0071
+          - is_null_sec_cash:
+              tags: id7045
+      - name: COUP_FREQ_PAY
+        tests:
+          - is_varchar:
+              tags: id0073
+          - is_null_sec_cash:
+              tags: id7047
+      - name: COUP_FREQ_RCV
+        tests:
+          - is_varchar:
+              tags: id0074
+          - is_null_sec_cash:
+              tags: id7048
+      - name: CURRENCY_PAY
+        tests:
+          - is_varchar:
+              tags: id0075
+          - is_null_sec_cash:
+              tags: id7049
+      - name: CURRENCY_RCV
+        tests:
+          - is_varchar:
+              tags: id0076
+          - is_null_sec_cash:
+              tags: id7050
+      - name: EFFECTIVE_DATE
+        tests:
+          - is_date:
+              tags: id0077
+          - is_null_sec_cash:
+              tags: id7051
+      - name: INDEX_NAME_PAY
+        tests:
+          - is_varchar:
+              tags: id0079
+          - is_null_sec_cash:
+              tags: id7053
+      - name: INDEX_NAME_RCV
+        tests:
+          - is_varchar:
+              tags: id0080
+          - is_null_sec_cash:
+              tags: id7054
+      - name: PAY_LEG
+        tests:
+          - is_varchar:
+              tags: id0081
+          - is_null_sec_cash:
+              tags: id7055
+      - name: REC_LEG
+        tests:
+          - is_varchar:
+              tags: id0085
+          - is_null_sec_cash:
+              tags: id7059
+      - name: TRD_COUNTERPARTY
+        tests:
+          - is_varchar:
+              tags: id0086
+          - is_null_sec_cash:
+              tags: id7060
+      - name: RESET_FREQUENCY_PAY
+        tests:
+          - is_varchar:
+              tags: id0088
+          - is_null_sec_cash:
+              tags: id7062
+      - name: PMT_CAL_PAY
+        tests:
+          - is_varchar:
+              tags: id0094
+          - is_null_sec_cash:
+              tags: id7068
+      - name: SOURCE
+        tests:
+          - is_varchar:
+              tags: id0097
+      - name: SOURCE_FILE_NAME
+        tests:
+          - is_varchar:
+              tags: id0098
+          - is_null_sec_cash:
+              tags: id7071
+      - name: STAGE
+        tests:
+          - is_varchar:
+              tags: id0099
+          - is_null_sec_cash:
+              tags: id7072
+      - name: CASH_TYPE
+        tests:
+          - is_varchar:
+              tags: id0102
+      - name: MATCH_STATUS
+        tests:
+          - is_varchar:
+              tags: id0103
+      - name: MATCHED_ON
+        tests:
+          - is_varchar:
+              tags: id0104
+      - name: MATCHED_TIMESTAMP
+        tests:
+          - is_varchar:
+              tags: id0105
+  - name: STG__TRANSFORM_T_VENDOR_PRICE
+    description: validate vendor price
+    columns:
+      - name: CLIENT_ID
+        tests:
+          - varchar_length:
+              tags: id8001
+              max_length: 60
+          - is_varchar:
+              tags: id8009
+      - name: MAPPED_CLIENT_ID
+        tests:
+          - varchar_length:
+              tags: id8002
+              max_length: 60
+          - is_varchar:
+              tags: id8010
+      - name: CURRENCY
+        tests:
+          - varchar_length:
+              tags: id8003
+              max_length: 3
+          - is_varchar:
+              tags: id8011
+      - name: SOURCE
+        tests:
+          - varchar_length:
+              tags: id8004
+              max_length: 5
+          - is_varchar:
+              tags: id8012
+      - name: PURPOSE
+        tests:
+          - varchar_length:
+              tags: id8005
+              max_length: 10
+          - is_varchar:
+              tags: id8013
+      - name: SOURCE_FILE_NAME
+        tests:
+          - varchar_length:
+              tags: id8006
+              max_length: 255
+          - is_varchar:
+              tags: id8014
+      - name: DATE
+        tests:
+          - is_date:
+              tags: id8007
+      - name: PRICE
+        tests:
+          - is_float:
+              tags: id8008
+  - name: STG__TRANSFORM_V_POST_TRANSFORM_CANONICAL_POSITION
+    description: Validate canonical position
+    columns:
+      - name: CLIENT_SEC_TYPE
+        tests:
+          - position_direct_mapping:
+              source_column: CLIENT_SEC_TYPE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2001
+      - name: SEC_CURRENCY
+        tests:
+          - position_direct_mapping:
+              source_column: CURRENCY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2002
+      - name: SOURCE_ACCOUNT_ID
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE_ACCOUNT_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2003
+      - name: POS_DATE
+        tests:
+          - position_direct_mapping:
+              source_column: POS_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2004
+      - name: POS_FACE
+        tests:
+          - position_direct_mapping:
+              source_column: POS_FACE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2005
+      - name: MKT_PRICE
+        tests:
+          - position_direct_mapping:
+              source_column: MKT_PRICE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2006
+      - name: MKT_VALUE_LOCAL
+        tests:
+          - position_direct_mapping:
+              source_column: MKT_VALUE_LOCAL
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2007
+      - name: ACCRUED_INT
+        tests:
+          - position_direct_mapping:
+              source_column: ACCRUED_INT
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2008
+      - name: MKT_VALUE_BASE
+        tests:
+          - position_direct_mapping:
+              source_column: MKT_VALUE_BASE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2009
+      - name: BASE_CURRENCY
+        tests:
+          - position_direct_mapping:
+              source_column: BASE_CURRENCY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2010
+      - name: BOOK_DATE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_DATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2011
+      - name: BOOK_FX_RATE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_FX_RATE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2012
+      - name: BOOK_PRICE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_PRICE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2013
+      - name: BOOK_TYPE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_TYPE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2014
+      - name: BOOK_VALUE
+        tests:
+          - position_direct_mapping:
+              source_column: BOOK_VALUE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2015
+      - name: SOURCE_PORTFOLIO_NAME
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE_PORTFOLIO_NAME
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2016
+      - name: SOURCE
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2017
+      - name: POSITION_ID
+        tests:
+          - position_direct_mapping:
+              source_column: POSITION_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2018
+      - name: LOT_ID
+        tests:
+          - position_direct_mapping:
+              source_column: LOT_ID
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2019
+      - name: SOURCE_FILE_NAME
+        tests:
+          - position_direct_mapping:
+              source_column: SOURCE_FILE_NAME
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2020
+      - name: UNIQUE_KEY
+        tests:
+          - position_direct_mapping:
+              source_column: UNIQUE_KEY
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2021
+      - name: ROW_NUM
+        tests:
+          - position_direct_mapping:
+              source_column: ROW_NUM
+              source_model: STG__RAW_V_PRE_TRANSFORM_CANONICAL_POSITION
+              config:
+                tags: pid2022
+      - name: POS_DATE
+        tests:
+          - is_date:
+              tags: id3340
+      - name: BOOK_DATE
+        tests:
+          - is_date:
+              tags: id3347
+      - name: MATURITY
+        tests:
+          - is_date:
+              tags: id3360
+          - is_null:
+              tags: id8015
+      - name: TRD_SETTLE_DATE
+        tests:
+          - is_date:
+              tags: id3365
+          - is_null:
+              tags: id8020
+      - name: TRD_TRADE_DATE
+        tests:
+          - is_date:
+              tags: id3366
+          - is_null:
+              tags: id8021
+      - name: POS_CUR_PAR
+        tests:
+          - is_float:
+              tags: id3339
+      - name: POS_FACE
+        tests:
+          - is_float:
+              tags: id3341
+      - name: MKT_PRICE
+        tests:
+          - is_float:
+              tags: id3342
+      - name: MKT_VALUE_LOCAL
+        tests:
+          - is_float:
+              tags: id3343
+      - name: ACCRUED_INT
+        tests:
+          - is_float:
+              tags: id3344
+      - name: MKT_VALUE_BASE
+        tests:
+          - is_float:
+              tags: id3345
+      - name: BOOK_FX_RATE
+        tests:
+          - is_float:
+              tags: id3348
+      - name: BOOK_PRICE
+        tests:
+          - is_float:
+              tags: id3349
+      - name: BOOK_VALUE
+        tests:
+          - is_float:
+              tags: id3351
+      - name: TRD_PRINCIPAL
+        tests:
+          - is_float:
+              tags: id3364
+          - is_null:
+              tags: id8019
+      - name: CLIENT_SEC_TYPE
+        tests:
+          - is_varchar:
+              tags: id3329
+          - varchar_length:
+              tags: id3306
+              max_length: 60
+      - name: CLIENT_ID
+        tests:
+          - is_varchar:
+              tags: id3330
+          - varchar_length:
+              tags: id3307
+              max_length: 60
+      - name: MAPPED_CLIENT_ID
+        tests:
+          - is_varchar:
+              tags: id3331
+          - varchar_length:
+              tags: id3308
+              max_length: 60
+      - name: CUSIP
+        tests:
+          - is_varchar:
+              tags: id3332
+          - varchar_length:
+              tags: id3309
+              max_length: 9
+      - name: ISIN
+        tests:
+          - is_varchar:
+              tags: id3333
+          - varchar_length:
+              tags: id3310
+              max_length: 20
+      - name: SEDOL
+        tests:
+          - is_varchar:
+              tags: id3334
+          - varchar_length:
+              tags: id3311
+              max_length: 7
+      - name: SEC_CURRENCY
+        tests:
+          - is_varchar:
+              tags: id3335
+          - varchar_length:
+              tags: id3312
+              max_length: 3
+      - name: SEC_DESC
+        tests:
+          - is_varchar:
+              tags: id3336
+          - varchar_length:
+              tags: id3313
+              max_length: 255
+      - name: SOURCE_ACCOUNT_ID
+        tests:
+          - is_varchar:
+              tags: id3337
+          - varchar_length:
+              tags: id3314
+              max_length: 60
+      - name: PORTFOLIO
+        tests:
+          - is_varchar:
+              tags: id3338
+          - varchar_length:
+              tags: id3315
+              max_length: 60
+      - name: BASE_CURRENCY
+        tests:
+          - is_varchar:
+              tags: id3346
+          - varchar_length:
+              tags: id3316
+              max_length: 3
+      - name: BOOK_TYPE
+        tests:
+          - is_varchar:
+              tags: id3350
+          - varchar_length:
+              tags: id3317
+              max_length: 7
+      - name: SECURITY_ID_TYPE
+        tests:
+          - is_varchar:
+              tags: id3352
+          - varchar_length:
+              tags: id3318
+              max_length: 20
+      - name: SOURCE_PORTFOLIO_NAME
+        tests:
+          - is_varchar:
+              tags: id3353
+          - varchar_length:
+              tags: id3319
+              max_length: 255
+      - name: SOURCE
+        tests:
+          - is_varchar:
+              tags: id3354
+          - varchar_length:
+              tags: id3320
+              max_length: 10
+      - name: POSITION_ID
+        tests:
+          - is_varchar:
+              tags: id3355
+          - varchar_length:
+              tags: id3321
+              max_length: 255
+      - name: LOT_ID
+        tests:
+          - is_varchar:
+              tags: id3356
+          - varchar_length:
+              tags: id3322
+              max_length: 255
+      - name: SOURCE_FILE_NAME
+        tests:
+          - is_varchar:
+              tags: id3357
+          - varchar_length:
+              tags: id3323
+              max_length: 255
+      - name: UNIQUE_KEY
+        tests:
+          - is_varchar:
+              tags: id3358
+          - varchar_length:
+              tags: id3324
+              max_length: 255
+      - name: ROW_NUM
+        tests:
+          - is_varchar:
+              tags: id3359
+          - varchar_length:
+              tags: id3325
+              max_length: 255
+      - name: SM_SEC_GROUP
+        tests:
+          - is_varchar:
+              tags: id3361
+          - varchar_length:
+              tags: id3326
+              max_length: 50
+          - is_null:
+              tags: id8016
+      - name: SM_SEC_TYPE
+        tests:
+          - is_varchar:
+              tags: id3362
+          - varchar_length:
+              tags: id3327
+              max_length: 50
+          - is_null:
+              tags: id8017
+      - name: TICKER
+        tests:
+          - is_varchar:
+              tags: id3363
+          - varchar_length:
+              tags: id3328
+              max_length: 16
+          - is_null:
+              tags: id8018
+      - name: TRD_COUNTERPARTY
+        tests:
+          - is_varchar:
+              tags: id3367
+          - is_null:
+              tags: id8022
+      - name: STRATEGY
+        tests:
+          - is_varchar:
+              tags: id3368
+          - is_null:
+              tags: id8023
+      - name: NDF_TYPE
+        tests:
+          - is_varchar:
+              tags: id3369
+          - is_null:
+              tags: id8024
+      - name: TRD_CURRENCY
+        tests:
+          - is_varchar:
+              tags: id3370
+          - is_null:
+              tags: id8025
+      - name: ANNOUNCE_DT
+        tests:
+          - is_varchar:
+              tags: id3371
+      - name: "ANNOUNCE_DT"
+        tests:
+          - is_null:
+              tags: id8026

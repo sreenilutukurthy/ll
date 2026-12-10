@@ -1,0 +1,220 @@
+- name: STG__TRANSFORM_V_POST_TRANSFORM_CANONICAL_FX_POSITION
+  description: Validate data type
+  columns:
+    - name: CLIENT_ID
+      tests:
+        - is_varchar:
+            tags: fx001
+        - varchar_length:
+            tags: fx044
+            max_length: 60
+    - name: MAPPED_CLIENT_ID
+      tests:
+        - is_varchar:
+            tags: fx002
+        - varchar_length:
+            tags: fx045
+            max_length: 60
+    - name: CUSIP
+      tests:
+        - is_varchar:
+            tags: fx003
+        - varchar_length:
+            tags: fx046
+            max_length: 9
+    - name: PRIVATE_CUSIP
+      tests:
+        - is_varchar:
+            tags: fx004
+        - varchar_length:
+            tags: fx047
+            max_length: 9
+    - name: ISIN
+      tests:
+        - is_varchar:
+            tags: fx005
+        - varchar_length:
+            tags: fx048
+            max_length: 20
+    - name: SEDOL
+      tests:
+        - is_varchar:
+            tags: fx006
+        - varchar_length:
+            tags: fx049
+            max_length: 7
+    - name: PRIVATE_SEDOL
+      tests:
+        - is_varchar:
+            tags: fx007
+        - varchar_length:
+            tags: fx050
+            max_length: 7
+    - name: SECURITY_ID_TYPE
+      tests:
+        - is_varchar:
+            tags: fx008
+        - varchar_length:
+            tags: fx051
+            max_length: 20
+    - name: CLIENT_SEC_TYPE
+      tests:
+        - is_varchar:
+            tags: fx009
+        - varchar_length:
+            tags: fx052
+            max_length: 20
+    - name: CD_INSTMT_TYPE
+      tests:
+        - is_varchar:
+            tags: fx010
+    - name: DESC_INSTMT
+      tests:
+        - is_varchar:
+            tags: fx011
+        - varchar_length:
+            tags: fx053
+            max_length: 255
+    - name: COUNTRY
+      tests:
+        - is_varchar:
+            tags: fx012
+        - varchar_length:
+            tags: fx054
+            max_length: 2
+    - name: RISK_COUNTRY
+      tests:
+        - is_varchar:
+            tags: fx013
+    - name: CURRENCY
+      tests:
+        - is_varchar:
+            tags: fx014
+        - varchar_length:
+            tags: fx055
+            max_length: 3
+    - name: COUP_FREQ
+      tests:
+        - is_varchar:
+            tags: fx015
+        - varchar_length:
+            tags: fx056
+            max_length: 1
+    - name: MATURITY
+      tests:
+        - is_date:
+            tags: fx016
+    - name: TICKER
+      tests:
+        - is_varchar:
+            tags: fx017
+        - varchar_length:
+            tags: fx057
+            max_length: 3
+    - name: AMORTIZING
+      tests:
+        - is_varchar:
+            tags: fx018
+    - name: PUT_CALL
+      tests:
+        - is_varchar:
+            tags: fx019
+    - name: IRS_TYPE
+      tests:
+        - is_varchar:
+            tags: fx020
+        - varchar_length:
+            tags: fx058
+            max_length: 6
+    - name: POS_DATE
+      tests:
+        - is_date:
+            tags: fx021
+    - name: EXERCISE_TYPE
+      tests:
+        - is_varchar:
+            tags: fx022
+    - name: OPTION_STRIKE
+      tests:
+        - is_varchar:
+            tags: fx023
+    - name: UNDERLYING_ID
+      tests:
+        - is_varchar:
+            tags: fx024
+    - name: UNDERLYING_ID_TYPE
+      tests:
+        - is_varchar:
+            tags: fx025
+    - name: COUP_FREQ_PAY
+      tests:
+        - is_varchar:
+            tags: fx026
+    - name: COUP_FREQ_RCV
+      tests:
+        - is_varchar:
+            tags: fx027
+    - name: CURRENCY_PAY
+      tests:
+        - is_varchar:
+            tags: fx028
+    - name: CURRENCY_RCV
+      tests:
+        - is_varchar:
+            tags: fx029
+    - name: EFFECTIVE_DATE
+      tests:
+        - is_varchar:
+            tags: fx030
+    - name: FIXED_RATE
+      tests:
+        - is_float:
+            tags: fx031
+    - name: INDEX_NAME_PAY
+      tests:
+        - is_varchar:
+            tags: fx032
+    - name: INDEX_NAME_RCV
+      tests:
+        - is_varchar:
+            tags: fx033
+    - name: PAY_LEG
+      tests:
+        - is_varchar:
+            tags: fx034
+    - name: PAY_NOTIONAL_AMOUNT
+      tests:
+        - is_float:
+            tags: fx035
+    - name: POS_FACE
+      tests:
+        - is_float:
+            tags: fx036
+    - name: RCV_NOTIONAL_AMOUNT
+      tests:
+        - is_float:
+            tags: fx037
+    - name: REC_LEG
+      tests:
+        - is_float:
+            tags: fx038
+    - name: TRD_COUNTERPARTY
+      tests:
+        - is_float:
+            tags: fx039
+    - name: UNDERLYING_TERM
+      tests:
+        - is_varchar:
+            tags: fx040
+    - name: CIC_CODE
+      tests:
+        - is_varchar:
+            tags: fx041
+    - name: CIC_CODE_LEG_2
+      tests:
+        - is_varchar:
+            tags: fx042
+    - name: CONTRACT_CODE
+      tests:
+        - is_varchar:
+            tags: fx043
