@@ -1,0 +1,238 @@
+{
+    "vendor": "SOCGEN",
+    "direct_mapping": [
+        {
+            "source_field": "ID",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "CCY",
+            "target_field": "CURRENCY"
+        },
+        {
+            "source_field": "POS_DATE",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "ID",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "POS_DATE",
+            "target_field": "PRICE_DATE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "Client Sec Type",
+            "type": "default",
+            "value": "CASH",
+            "target_field": "CLIENT_SEC_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Ticker",
+            "type": "default",
+            "value": "SOCGEN",
+            "target_field": "TICKER",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Issuer",
+            "type": "default",
+            "value": "SOCGEN",
+            "target_field": "ISSUER",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Trade Counterparty",
+            "type": "default",
+            "value": "SGEN",
+            "target_field": "TRD_COUNTERPARTY",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Position ID",
+            "type": "concat",
+            "source": [
+                "ID",
+                "CCY",
+                "POS_DATE"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Lot ID",
+            "type": "concat",
+            "source": [
+                "ID",
+                "CCY",
+                "POS_DATE"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "SOURCE_PORTFOLIO_NAME",
+            "type": "postfix",
+            "source": "ID",
+            "value": "_SocGen",
+            "target_field": "SOURCE_PORTFOLIO_NAME",
+            "method_to_call": "postfix_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "SOCGEN_",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Unique key",
+            "type": "concat",
+            "source": [
+                "ID",
+                "CCY",
+                "POS_DATE"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "POS_CUR_PAR",
+            "type": "conditional",
+            "source": "CdtDbtInd",
+            "if_then": {
+                "DBIT": "CdtDbtInd &&_&& AMT"
+            },
+            "else_value": "AMT",
+            "target_field": "POS_CUR_PAR",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "POS_FACE",
+            "type": "conditional",
+            "source": "CdtDbtInd",
+            "if_then": {
+                "DBIT": "CdtDbtInd &&_&& AMT"
+            },
+            "else_value": "AMT",
+            "target_field": "POS_FACE",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "CUSIP",
+            "ISIN",
+            "SEDOL",
+            "SECURITY_SUB_TYPE",
+            "INVESTMENT_MANAGER",
+            "DESC_INSTMT",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "MATURITY",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE",
+            "CIC_CODE_LEG_2",
+            "SECURITY_ID_TYPE",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "BUY_CURRENCY",
+            "SELL_CURRENCY",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "MKT_PRICE",
+            "MKT_VALUE_LOCAL",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "BUY_AMOUNT",
+            "SELL_AMOUNT",
+            "PRICE",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "ROW_NUM",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID"
+        ]
+    }
+}

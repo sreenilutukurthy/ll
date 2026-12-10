@@ -1,0 +1,256 @@
+{
+    "vendor": "talbot2478",
+    "direct_mapping": [
+        {
+            "source_field": "Internal Security Identifier",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "CUSIP",
+            "target_field": "CUSIP"
+        },
+        {
+            "source_field": "ISIN",
+            "target_field": "ISIN"
+        },
+        {
+            "source_field": "Security type",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {
+            "source_field": "Security Sub Type",
+            "target_field": "SECURITY_SUB_TYPE"
+        },
+        {
+            "source_field": "Security Name",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Currency (LOCAL)",
+            "target_field": "CURRENCY"
+        },
+        {
+            "source_field": "CIC Code",
+            "target_field": "CIC_CODE"
+        },
+        {
+            "source_field": "Month End Position Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Portfolio / Account",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Portfolio / Account Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "Position Quantity / Face / Amount",
+            "target_field": "POS_CUR_PAR"
+        },
+        {
+            "source_field": "Position Quantity / Face / Amount",
+            "target_field": "POS_FACE"
+        },
+        {
+            "source_field": "Month End Position Date",
+            "target_field": "PRICE_DATE"
+        },
+        {
+            "source_field": "Month End NAV (LOCAL)",
+            "target_field": "MKT_PRICE"
+        },
+        {
+            "source_field": "Commitment Amount",
+            "target_field": "LOCAL_CONTRIBUTION"
+        },
+        {
+            "source_field": "Unfunded Commitment",
+            "target_field": "REMAINING_COMMITMENT"
+        },
+        {
+            "source_field": "Month End NAV (LOCAL)",
+            "target_field": "PRICE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "SECURITY_ID_TYPE",
+            "type": "identifier_type_transform",
+            "source": "CUSIP",
+            "if_then": {
+                "CUSIP/CINS": "CUSIP",
+                "ISIN": "ISIN"
+            },
+            "else_value": "Internal Unique Identifier",
+            "target_field": "SECURITY_ID_TYPE",
+            "method_to_call": "identifier_type_transform"
+        },
+        {
+            "name": "POSITION_ID",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Internal Security Identifier",
+                "Currency (LOCAL)",
+                "Month End Position Date"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "LOT_ID",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Internal Security Identifier",
+                "Currency (LOCAL)",
+                "Month End Position Date",
+                "Position Quantity / Face / Amount"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Internal Security Identifier",
+                "Currency (LOCAL)",
+                "Month End Position Date",
+                "Position Quantity / Face / Amount"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "talbot2478",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "SEDOL",
+            "MATURITY",
+            "ISSUER",
+            "INVESTMENT_MANAGER",
+            "TRADE_DATE",
+            "TICKER",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE_LEG_2",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "MKT_VALUE_LOCAL_LEG2",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID",
+            "MKT_PRICE",
+            "MKT_VALUE_LOCAL",
+            "BUY_CURRENCY",
+            "TRD_COUNTERPARTY",
+            "SELL_CURRENCY",
+            "BUY_AMOUNT",
+            "SELL_AMOUNT",
+            "ANNOUNCE_DT",
+            "NDF_TYPE",
+            "ROW_NUM"
+        ]
+},
+"format_fields": [
+    {
+        "name": "Month End Position Date",
+        "type": "format_date",
+        "format": "'%d/%m/%Y",
+        "method_to_call": "format_date"
+    }
+]
+}

@@ -1,0 +1,262 @@
+{
+    "vendor": "riverstone",
+    "direct_mapping": [
+        {
+            "source_field": "Internal Reference",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "Asset Type Description",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {
+            "source_field": "Security Short Description",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Local Currency Code",
+            "target_field": "CURRENCY"
+        },
+        {
+            "source_field": "Counterparty",
+            "target_field": "TRD_COUNTERPARTY"
+        },
+        {
+            "source_field": "As Of Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Account - GSP",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Account Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "As Of Date",
+            "target_field": "PRICE_DATE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "CUSIP",
+            "type": "conditional",
+            "source": "Asset Type Description",
+            "if_then": {"CASH" : "NULL"},
+            "else_value": "CUSIP/CINS",
+            "target_field": "CUSIP",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "ISIN",
+            "type": "conditional",
+            "source": "Asset Type Description",
+            "if_then": {"CASH" : "NULL"},
+            "else_value": "ISIN",
+            "target_field": "ISIN",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "SEDOL",
+            "type": "conditional",
+            "source": "Asset Type Description",
+            "if_then": {"CASH" : "NULL"},
+            "else_value": "SEDOL",
+            "target_field": "SEDOL",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "POS_CUR_PAR",
+            "type": "conditional",
+            "source": "Asset Type Description",
+            "if_then": {"CASH" : "Cash Balance"},
+            "else_value": "Units - Settled Basis",
+            "target_field": "POS_CUR_PAR",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "SECURITY_ID_TYPE",
+            "type": "identifier_type_transform",
+            "source": "Asset Type Description",
+            "if_then": {
+                "CASH": "Internal Unique Identifier",
+                "CUSIP/CINS": "CUSIP",
+                "ISIN": "ISIN",
+                "SEDOL": "SEDOL"
+            },
+            "else_value": "Internal Unique Identifier",
+            "target_field": "SECURITY_ID_TYPE",
+            "method_to_call": "identifier_type_transform"
+        },
+        {
+            "name": "POS_FACE",
+            "type": "conditional",
+            "source": "Asset Type Description",
+            "if_then": {"CASH" : "Cash Balance"},
+            "else_value": "Units - Settled Basis",
+            "target_field": "POS_FACE",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "POSITION_ID",
+            "type": "concat",
+            "source": [
+                "Account - GSP",
+                "Account Name",
+                "Internal Reference",
+                "Local Currency Code",
+                "As Of Date"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "LOT_ID",
+            "type": "concat",
+            "source": [
+                "Account - GSP",
+                "Account Name",
+                "Internal Reference",
+                "Local Currency Code",
+                "As Of Date",
+                "POS_FACE"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "Account - GSP",
+                "Account Name",
+                "Internal Reference",
+                "Local Currency Code",
+                "As Of Date",
+                "POS_FACE"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "riverstone",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "SECURITY_SUB_TYPE",
+            "MATURITY",
+            "ISSUER",
+            "CIC_CODE",
+            "INVESTMENT_MANAGER",
+            "TRADE_DATE",
+            "TICKER",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE_LEG_2",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "MKT_VALUE_LOCAL_LEG2",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "PRICE",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID",
+            "MKT_PRICE",
+            "MKT_VALUE_LOCAL",
+            "BUY_CURRENCY",
+            "SELL_CURRENCY",
+            "BUY_AMOUNT",
+            "SELL_AMOUNT",
+            "NDF_TYPE",
+            "ANNOUNCE_DT",
+            "ROW_NUM"
+        ]
+    }
+}

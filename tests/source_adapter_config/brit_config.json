@@ -1,0 +1,433 @@
+{
+    "vendor": "BEAZLEY",
+    "direct_mapping": [
+        {
+            "source_field": "CUSIP",
+            "target_field": "CUSIP"
+        },
+        {
+            "source_field": "ISIN",
+            "target_field": "ISIN"
+        },
+        {
+            "source_field": "SEDOL NUMBER",
+            "target_field": "SEDOL"
+        },
+        {
+            "source_field": "SECURITY SUB TYPE",
+            "target_field": "SECURITY_SUB_TYPE"
+        },
+        {
+            "source_field": "Security Type",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {
+            "source_field": "SECURITY NAME",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "COUPON/RATE",
+            "target_field": "COUPON"
+        },
+        {
+            "source_field": "MATURITY DATE",
+            "target_field": "MATURITY"
+        },
+        {
+            "source_field": "ISSUER",
+            "target_field": "ISSUER"
+        },
+        {
+            "source_field": "COUNTERPARTY",
+            "target_field": "TRD_COUNTERPARTY"
+        },
+        {
+            "source_field": "CIC CODE",
+            "target_field": "CIC_CODE"
+        },
+        {
+            "source_field": "MONTH END DATE",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Portfolio/Account",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Portfolio/Account Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "MONTH END DATE",
+            "target_field": "PRICE_DATE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "CLIENT_ID",
+            "type": "conditional",
+            "operator": "in",
+            "source": "SECURITY TYPE",
+            "if_then": {
+                "FX Forward": "UNDERLYING IDENTIFIER"
+            },
+            "else_value": "INTERNAL SECURITY IDENTIFIER",
+            "target_field": "CLIENT_ID",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "SECURITY_ID_TYPE",
+            "type": "custom_conditional",
+            "source": [
+                [
+                    "CUSIP",
+                    "CUSIP"
+                ],
+                [
+                    "SEDOL NUMBER",
+                    "SEDOL"
+                ],
+                [
+                    "ISIN",
+                    "ISIN"
+                ]
+            ],
+            "default_value": "Internal Unique Identifier",
+            "target_field": "SECURITY_ID_TYPE",
+            "method_to_call": "custom_conditional"
+        },
+        {
+            "name": "BUY_CURRENCY",
+            "type": "dynamic_conditional",
+            "col_names": {
+                "df": "source_data",
+                "alias_1": "SECURITY TYPE",
+                "alias_2": "BUY CURRENCY"
+            },
+            "condition_string": "({df}['{alias_1}'].apply(lambda x: bool(re.search('FX Forward', str(x))))) & ({df}['{alias_2}'].notna())",
+            "get_field": "BUY CURRENCY",
+            "target_field": "BUY_CURRENCY",
+            "method_to_call": "dynamic_conditional_transform"
+        },
+        {
+            "name": "SELL_CURRENCY",
+            "type": "dynamic_conditional",
+            "col_names": {
+                "df": "source_data",
+                "alias_1": "SECURITY TYPE",
+                "alias_2": "SELL CURRENCY"
+            },
+            "condition_string": "({df}['{alias_1}'].apply(lambda x: bool(re.search('FX Forward', str(x))))) & ({df}['{alias_2}'].notna())",
+            "get_field": "SELL CURRENCY",
+            "target_field": "SELL_CURRENCY",
+            "method_to_call": "dynamic_conditional_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "BUY_AMOUNT",
+            "type": "conditional",
+            "operator": "like",
+            "source": "SECURITY TYPE",
+            "if_then": {
+                "FX Forward": "BUY AMOUNT"
+            },
+            "else_value": null,
+            "target_field": "BUY_AMOUNT",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "SELL_AMOUNT",
+            "type": "conditional",
+            "operator": "like",
+            "source": "SECURITY TYPE",
+            "if_then": {
+                "FX Forward": "SELL AMOUNT"
+            },
+            "else_value": null,
+            "target_field": "SELL_AMOUNT",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "SELL_AMOUNT",
+            "type": "absolute_value",
+            "source": "SELL_AMOUNT",
+            "target_field": "SELL_AMOUNT",
+            "method_to_call": "absolute_value_transform"
+        },
+        {
+            "name": "POS_CUR_PAR",
+            "type": "custom_fx_pos_cur_par_and_pos_face",
+            "source": "SECURITY TYPE",
+            "source_filter": "FX Forward",
+            "source_list": [
+                "BUY_AMOUNT",
+                "SELL_AMOUNT",
+                "POSITION/QUANTITY/FACE/AMOUNT"
+            ],
+            "target_field": "POS_CUR_PAR",
+            "method_to_call": "custom_fx_pos_cur_par_and_pos_face"
+        },
+        {
+            "name": "POS_FACE",
+            "type": "custom_fx_pos_cur_par_and_pos_face",
+            "source": "SECURITY TYPE",
+            "source_filter": "FX Forward",
+            "source_list": [
+                "BUY_AMOUNT",
+                "SELL_AMOUNT",
+                "POSITION/QUANTITY/FACE/AMOUNT"
+            ],
+            "target_field": "POS_FACE",
+            "method_to_call": "custom_fx_pos_cur_par_and_pos_face"
+        },
+        {
+            "type": "consolidate_fx_record",
+            "join_on": "UNDERLYING IDENTIFIER",
+            "source": "SECURITY TYPE",
+            "source_filter": "FX Forward",
+            "buy_sell_indicator": {
+                "buy": "BUY_CURRENCY.notna()",
+                "sell": "SELL_CURRENCY.notna()"
+            },
+            "cols_to_update": [
+                "SELL_CURRENCY",
+                "SELL_AMOUNT"
+            ],
+            "method_to_call": "consolidate_fx_record"
+        },
+        {
+            "name": "POS_CUR_PAR",
+            "type": "absolute_value",
+            "source": "POS_CUR_PAR",
+            "target_field": "POS_CUR_PAR",
+            "method_to_call": "absolute_value_transform"
+        },
+        {
+            "name": "POS_FACE",
+            "type": "absolute_value",
+            "source": "POS_FACE",
+            "target_field": "POS_FACE",
+            "method_to_call": "absolute_value_transform"
+        },
+        {
+            "name": "POSITION_ID",
+            "type": "concat",
+            "source": [
+                "PORTFOLIO/ACCOUNT",
+                "PORTFOLIO/ACCOUNT NAME",
+                "INTERNAL SECURITY IDENTIFIER",
+                "CURRENCY",
+                "MONTH END DATE"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "LOT_ID",
+            "type": "concat",
+            "source": [
+                "PORTFOLIO/ACCOUNT",
+                "PORTFOLIO/ACCOUNT NAME",
+                "INTERNAL SECURITY IDENTIFIER",
+                "CURRENCY",
+                "MONTH END DATE",
+                "POS_CUR_PAR"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "SOURCE",
+            "type": "default",
+            "value": "brit",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "PORTFOLIO/ACCOUNT",
+                "PORTFOLIO/ACCOUNT NAME",
+                "INTERNAL SECURITY IDENTIFIER",
+                "CURRENCY",
+                "MONTH END DATE",
+                "POS_CUR_PAR"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "NDF Type",
+            "type": "default",
+            "value": "N",
+            "target_field": "NDF_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        },
+        {
+            "name": "MKT_VALUE_LOCAL",
+            "type": "conditional",
+            "operator": "not_in",
+            "source": "SECURITY TYPE",
+            "if_then": {
+                "FX Forward": null
+            },
+            "else_value": "MONTH END VALUE",
+            "target_field": "MKT_VALUE_LOCAL",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "MKT_PRICE",
+            "type": "custom_conditional",
+            "source": {
+                "source_filter": "MMF",
+                "source": "SECURITY TYPE",
+                "alias_1": "MONTH END NAV",
+                "alias_2": "POSITION/QUANTITY/FACE/AMOUNT"
+            }
+            ,
+            "default_value": "MONTH END PRICE",
+            "target_field": "MKT_PRICE",
+            "method_to_call": "custom_conditional"
+        },
+        {
+            "name": "PRICE",
+            "type": "custom_conditional",
+            "source": {
+                "source_filter": "MMF",
+                "source": "SECURITY TYPE",
+                "alias_1": "MONTH END NAV",
+                "alias_2": "POSITION/QUANTITY/FACE/AMOUNT"
+            }
+            ,
+            "default_value": "MONTH END PRICE",
+            "target_field": "PRICE",
+            "method_to_call": "custom_conditional"
+        }              
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "INVESTMENT_MANAGER",
+            "COUNTRY",
+            "COUP_FREQ",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "TICKER",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE_LEG_2",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "ANNOUNCE_DT",
+            "ROW_NUM",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID"
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "Month End Date",
+            "type": "format_date",
+            "format": "%d/%m/%Y",
+            "method_to_call": "format_date"
+        },
+        {
+            "name": "Maturity Date",
+            "type": "format_date",
+            "format": "%m/%d/%Y",
+            "method_to_call": "format_date"
+        }        
+    ]
+}

@@ -1,0 +1,376 @@
+{
+    "vendor": "BEAZLEY",
+    "direct_mapping": [
+        {
+            "source_field": "Lloyds Sec Type",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {
+            "source_field": "Lloyds - Private Equity Subtype",
+            "target_field": "SECURITY_SUB_TYPE"
+        },
+        {
+            "source_field": "Lloyds - Detailed Description",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Lloyds - Issuer",
+            "target_field": "ISSUER"
+        },
+        {
+            "source_field": "Lloyds Counterparty",
+            "target_field": "TRD_COUNTERPARTY"
+        },
+        {
+            "source_field": "CIC",
+            "target_field": "CIC_CODE"
+        },
+        {
+            "source_field": "Lloyd's Asset ID Code Type",
+            "target_field": "SECURITY_ID_TYPE"
+        },
+        {
+            "source_field": "As of Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Account ID",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Account Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "Market Price",
+            "target_field": "MKT_PRICE"
+        },
+        {
+            "source_field": "Market Value + Accrued",
+            "target_field": "MKT_VALUE_LOCAL"
+        },
+        {
+            "source_field": "Market Price",
+            "target_field": "PRICE"
+        },
+        {
+            "source_field": "As of Date",
+            "target_field": "PRICE_DATE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "CLIENT_ID",
+            "type": "conditional",
+            "operator":"in",
+            "source": "Lloyds Sec Type",
+            "if_then": {"FX Forward":"DERIVATIVE CONTRACT IDENTIFIER"},
+            "else_value": "LLOYD'S ASSET ID CODE",
+            "target_field": "CLIENT_ID",
+            "method_to_call": "conditional_transform"
+        },     
+        {
+            "name": "CUSIP",
+            "type": "conditional",
+            "source": "Lloyd's Asset ID Code Type",
+            "if_then": {"CUSIP":"Lloyd's Asset ID Code"},
+            "else_value": "",
+            "target_field": "CUSIP",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "ISIN",
+            "type": "conditional",
+            "source": "Lloyd's Asset ID Code Type",
+            "if_then": {"ISIN":"Lloyd's Asset ID Code"},
+            "else_value": "",
+            "target_field": "ISIN",
+            "method_to_call": "conditional_transform"
+        },
+
+        {
+            "name": "SEDOL",
+            "type": "conditional",
+            "source": "Lloyd's Asset ID Code Type",
+            "if_then": {"SEDOL":"Lloyd's Asset ID Code"},
+            "else_value": "",
+            "target_field": "SEDOL",
+            "method_to_call": "conditional_transform"
+        },
+
+        {
+            "name": "MATURITY",
+            "type": "conditional",
+            "operator":"like",
+            "source": "Lloyds Sec Type",
+            "if_then": {"FX Forward":"Maturity Date"},
+            "else_value": "",
+            "target_field": "MATURITY",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "BUY_CURRENCY",
+            "type": "dynamic_conditional",
+            "col_names": 
+            {
+                "df" : "source_data",
+                "alias_1":"LLOYDS SEC TYPE", 
+                "alias_2":"LLOYDS - FX FWD BUY / SELL INDICATOR"
+            },
+            "condition_string": "({df}['{alias_1}'].apply(lambda x: bool(re.search('FX Forward', str(x))))) & ({df}['{alias_2}'] == 'Buy')",
+            "get_field": "CURRENCY",
+            "target_field": "BUY_CURRENCY",
+            "method_to_call": "dynamic_conditional_transform"
+        },
+        {
+            "name": "SELL_CURRENCY",
+            "type": "dynamic_conditional",
+            "col_names": 
+            {
+                "df" : "source_data",
+                "alias_1":"LLOYDS SEC TYPE", 
+                "alias_2":"LLOYDS - FX FWD BUY / SELL INDICATOR"
+            },
+            "condition_string": "({df}['{alias_1}'].apply(lambda x: bool(re.search('FX Forward', str(x))))) & ({df}['{alias_2}'] == 'Sell')",
+            "get_field": "CURRENCY",
+            "target_field": "SELL_CURRENCY",
+            "method_to_call": "dynamic_conditional_transform"
+        },
+        {
+            "name":"CURRENCY", 
+            "type":"custom_fx_currency",
+            "join_on":"DERIVATIVE CONTRACT IDENTIFIER", 
+            "source":"LLOYDS SEC TYPE",
+            "source_filter":"FX Forward",
+            "source_currency":"CURRENCY",
+            "buy_sell_indicator":"LLOYDS - FX FWD BUY / SELL INDICATOR",
+            "target_field":"CURRENCY",
+            "method_to_call":"custom_fx_currency_transform"
+        },
+        {
+            "name": "BUY_AMOUNT",
+            "type": "dynamic_conditional",
+            "col_names": 
+            {
+                "df" : "source_data",
+                "alias_1":"LLOYDS SEC TYPE", 
+                "alias_2":"LLOYDS - FX FWD BUY / SELL INDICATOR"
+            },
+            "condition_string": "({df}['{alias_1}'].apply(lambda x: bool(re.search('FX Forward', str(x))))) & ({df}['{alias_2}'] == 'Buy')",
+            "get_field": "QUANTITY",
+            "target_field": "BUY_AMOUNT",
+            "method_to_call": "dynamic_conditional_transform"
+        },
+        {
+            "name": "SELL_AMOUNT",
+            "type": "dynamic_conditional",
+            "col_names": 
+            {
+                "df" : "source_data",
+                "alias_1":"LLOYDS SEC TYPE", 
+                "alias_2":"LLOYDS - FX FWD BUY / SELL INDICATOR"
+            },
+            "condition_string": "({df}['{alias_1}'].apply(lambda x: bool(re.search('FX Forward', str(x))))) & ({df}['{alias_2}'] == 'Sell')",
+            "get_field": "QUANTITY",
+            "target_field": "SELL_AMOUNT",
+            "method_to_call": "dynamic_conditional_transform"
+        },
+        {
+            "type": "consolidate_fx_record",
+            "join_on":"DERIVATIVE CONTRACT IDENTIFIER", 
+            "source":"LLOYDS SEC TYPE",
+            "source_filter":"FX Forward",
+            "buy_sell_indicator":"LLOYDS - FX FWD BUY / SELL INDICATOR",
+            "cols_to_update": ["SELL_CURRENCY","SELL_AMOUNT"],
+            "method_to_call":"consolidate_fx_record"            
+
+        },
+        {
+            "name":"POS_CUR_PAR",
+            "type":"custom_fx_pos_cur_par_and_pos_face",
+            "join_on":"DERIVATIVE CONTRACT IDENTIFIER", 
+            "source":"LLOYDS SEC TYPE",
+            "source_filter":"FX Forward",
+            "source_list":["CURRENCY","BUY_CURRENCY","BUY_AMOUNT","SELL_AMOUNT","QUANTITY"],
+            "target_field":"POS_CUR_PAR",        
+            "method_to_call": "custom_fx_pos_cur_par_and_pos_face"
+
+        },
+        {
+            "name":"POS_FACE",
+            "type":"custom_fx_pos_cur_par_and_pos_face",
+            "join_on":"DERIVATIVE CONTRACT IDENTIFIER", 
+            "source":"LLOYDS SEC TYPE",
+            "source_filter":"FX Forward",
+            "source_list":["CURRENCY","BUY_CURRENCY","BUY_AMOUNT","SELL_AMOUNT","QUANTITY"],
+            "target_field":"POS_FACE",        
+            "method_to_call": "custom_fx_pos_cur_par_and_pos_face"
+        },
+        {
+            "name":"POSITION_ID",
+            "type": "concat",
+            "source": [
+                "ACCOUNT ID",
+                "ACCOUNT NAME",
+                "CURRENCY",
+                "AS OF DATE"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"            
+        },
+        {
+            "name":"LOT_ID",
+            "type": "concat",
+            "source": [
+                "ACCOUNT ID",
+                "ACCOUNT NAME",
+                "CURRENCY",
+                "AS OF DATE",
+                "POS_FACE"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"                        
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+
+        },
+        {
+            "name": "SOURCE",
+            "type": "default",
+            "value": "beazley",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name":"UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "ACCOUNT ID",
+                "ACCOUNT NAME",
+                "CURRENCY",
+                "AS OF DATE",
+                "POS_FACE"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"                        
+        },
+        {
+            "name": "NDF Type",
+            "type": "default",
+            "value": "N",
+            "target_field": "NDF_TYPE",
+            "method_to_call": "default_transform"
+
+        
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+
+            "INVESTMENT_MANAGER",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "TICKER",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE_LEG_2",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "ANNOUNCE_DT",
+            "ROW_NUM",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID"
+
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "As Of Date",
+            "type": "format_date",
+            "format": "%Y-%m-%d",
+            "method_to_call": "format_date"
+        }
+    ]
+}

@@ -1,0 +1,277 @@
+{
+    "vendor": "AXA",
+    "direct_mapping": [
+        {
+            "source_field": "Security ID",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "CUSIP",
+            "target_field": "CUSIP"
+        },
+        {
+            "source_field": "ISIN",
+            "target_field": "ISIN"
+        },
+        {
+            "source_field": "Sedol",
+            "target_field": "SEDOL"
+        },
+        {
+            "source_field": "Product Category Name",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {
+            "source_field": "Product Type Name",
+            "target_field": "SECURITY_SUB_TYPE"
+        },
+        {
+            "source_field": "Investment Manager Name",
+            "target_field": "INVESTMENT_MANAGER"
+        },
+        {
+            "source_field": "Security Name",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Local CCY",
+            "target_field": "CURRENCY"
+        },
+        {
+            "source_field": "Coupon Frequency",
+            "target_field": "COUP_FREQ"
+        },
+        {
+            "source_field": "Coupon (%)",
+            "target_field": "COUPON"
+        },
+        {
+            "source_field": "Bond Classification Name",
+            "target_field": "CPN_TYPE"
+        },
+        {
+            "source_field": "Maturity Date",
+            "target_field": "MATURITY"
+        },
+        {
+            "source_field": "As Of Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Portfolio Code",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Portfolio Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "Quantity/Current Face LC",
+            "target_field": "POS_CUR_PAR"
+        },
+        {
+            "source_field": "Quantity/Current Face LC",
+            "target_field": "POS_FACE"
+        },
+        {
+            "source_field": "Price per Unit",
+            "target_field": "MKT_PRICE"
+        },
+        {
+            "source_field": "Market Value LC",
+            "target_field": "MKT_VALUE_LOCAL"
+        },
+        {
+            "source_field": "Accruals LC",
+            "target_field": "ACCRUED_INT"
+        },
+        {
+            "source_field": "Market Value PC",
+            "target_field": "MKT_VALUE_BASE"
+        },
+        {
+            "source_field": "Position Ccy",
+            "target_field": "BASE_CURRENCY"
+        },
+        {
+            "source_field": "Book Value LC",
+            "target_field": "BOOK_VALUE"
+        },
+        {
+            "source_field": "Settle Date",
+            "target_field": "SETTLE_DATE"
+        },
+        {
+            "source_field": "Trade Date",
+            "target_field": "TRADE_DATE"
+        },
+        {
+            "source_field": "Price per Unit",
+            "target_field": "PRICE"
+        },
+        {
+            "source_field": "As Of Date",
+            "target_field": "PRICE_DATE"
+        },
+        {
+            "source_field": "DUMMY_TEST_ID",
+            "target_field": "DUMMY_TEST_ID"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "Position ID",
+            "type": "concat",
+            "source": [
+                "Portfolio Code",
+                "Security ID",
+                "As Of Date"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Lot ID",
+            "type": "concat",
+            "source": [
+                "Security ID",
+                "Portfolio Code",
+                "As Of Date",
+                "Trade Date",
+                "Quantity/Current Face LC"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "AXA",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Unique key",
+            "type": "concat",
+            "source": [
+                "Security ID",
+                "Portfolio Code",
+                "As Of Date",
+                "Trade Date",
+                "Quantity/Current Face LC"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "COUNTRY",
+            "ACCRUAL_DT",
+            "TICKER",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "TRD_COUNTERPARTY",
+            "CIC Code",
+            "CIC Code Leg 2",
+            "SECURITY_ID_TYPE",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "BUY_CURRENCY",
+            "SELL_CURRENCY",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "NOTIONAL_AMOUNT_2",
+            "BUY_AMOUNT",
+            "SELL_AMOUNT",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "FILE_NAME",
+            "ROW_NUM"
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "As Of Date",
+            "type": "format_date",
+            "format": "'%Y-%m-%d",
+            "method_to_call": "format_date"
+        },
+         {
+            "name": "Trade Date",
+            "type": "format_date",
+            "format": "'%Y-%m-%d",
+            "method_to_call": "format_date"
+        },
+         {
+            "name": "Settle Date",
+            "type": "format_date",
+            "format": "'%Y-%m-%d",
+            "method_to_call": "format_date"
+        }
+    ]
+}

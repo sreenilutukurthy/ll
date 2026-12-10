@@ -1,0 +1,256 @@
+{
+    "vendor": "MAP",
+    "direct_mapping": [
+        {
+            "source_field": "Identifier",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "CUSIP",
+            "target_field": "CUSIP"
+        },
+        {
+            "source_field": "ISIN",
+            "target_field": "ISIN"
+        },
+        {
+            "source_field": "Security Type",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {   
+            "source_field":"Lloyds Fund Sub Type",
+            "target_field":"SECURITY_SUB_TYPE"
+        },
+
+        {
+            "source_field": "Description",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Currency",
+            "target_field": "CURRENCY"
+        },        
+        {
+            "source_field": "Issuer",
+            "target_field": "ISSUER"
+        },
+        {
+            "source_field": "Issuer",
+            "target_field": "ISSUER"
+        },
+        {
+            "source_field": "Issuer LEI",
+            "target_field": "ISSUER_LEI"
+        },        
+        {
+            "source_field": "Mic",
+            "target_field": "EXCHANGE"
+        },
+        {
+            "source_field": "Custodian",
+            "target_field": "TRD_COUNTERPARTY"
+        },
+        {
+            "source_field": "Bloomberg/MAP CIC",
+            "target_field": "CIC_CODE" 
+        },
+        {
+            "source_field": "Identifier",
+            "target_field": "SECURITY_ID_TYPE" 
+        },                
+        {
+            "source_field": "As Of Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "As Of Date",
+            "target_field": "PRICE_DATE"
+        },
+        {
+            "source_field": "Account",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Account",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "Base Original Units",
+            "target_field": "POS_CUR_PAR"
+        },
+        {
+            "source_field": "Base Original Units",
+            "target_field": "POS_FACE"
+        },
+        {
+            "source_field": "Market Value",
+            "target_field": "MKT_VALUE_LOCAL"
+        },
+        {
+            "source_field": "Market Price",
+            "target_field": "MKT_PRICE"
+        },
+        {
+            "source_field": "Market Price",
+            "target_field": "PRICE"
+        }
+    ],
+    "transform_mapping": [
+       
+        {
+            "name": "POSITION_ID",
+            "type": "concat",
+            "source": [
+                "Identifier",
+                "Account ID",
+                "As Of Date",
+                "Description"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Lot_ID",
+            "type": "concat",
+            "source": [ 
+                "Identifier",
+                "Account ID",
+                "As Of Date",
+                "Description"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "Identifier",
+                "Account ID",
+                "As Of Date",
+                "Description"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "MAP",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "INVESTMENT_MANAGER",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "MATURITY",
+            "TICKER",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "CIC_CODE_LEG_2",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "BUY_CURRENCY",
+            "SELL_CURRENCY",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "BUY_AMOUNT",
+            "SELL_AMOUNT",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "ROW_NUM",
+            "DUMMY_TEST_ID",
+            "SEDOL",
+            "COUNTRY",
+            "MKT_VALUE_BASE",
+            "ACCRUED_INT",
+            "CONFIG_NAME", 
+            "SOURCE_ORCHESTRATION_ID"
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "As Of Date",
+            "type": "format_date",
+            "format": "'%Y-%m-%d",
+            "method_to_call": "format_date"
+        }
+    ]
+}

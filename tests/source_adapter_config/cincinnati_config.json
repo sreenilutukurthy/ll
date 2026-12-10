@@ -1,0 +1,235 @@
+{
+    "vendor": "CINCINNATI",
+    "direct_mapping": [
+        {
+            "source_field": "Account Number",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "Type",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Post Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Account Number",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Account Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "Amount",
+            "target_field": "POS_CUR_PAR"
+        },
+        {
+            "source_field": "Amount",
+            "target_field": "POS_FACE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "POSITION_ID",
+            "type": "concat",
+            "source": [
+                "Account Number",
+                "Syndicate Number",
+                "Post Date"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "LOT_ID",
+            "type": "concat",
+            "source": [
+                "Account Number",
+                "Syndicate Number",
+                "Post Date"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "Account Number",
+                "Syndicate Number",
+                "Post Date"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "CLIENT_SEC_TYPE",
+            "type": "default",
+            "value": "CASH",
+            "target_field": "CLIENT_SEC_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "CURRENCY",
+            "type": "default",
+            "value": "GBP",
+            "target_field": "CURRENCY",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "TRD_COUNTERPARTY",
+            "type": "default",
+            "value": "LLOYDS",
+            "target_field": "TRD_COUNTERPARTY",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "CIC_CODE",
+            "type": "default",
+            "value": "XT72",
+            "target_field": "CIC_CODE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "REPRESENTATION_TYPE",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "SOURCE",
+            "type": "default",
+            "value": "Cincinnati",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "ISSUER",
+            "type": "default",
+            "value": "LLOYDS BANKING GROUP PLC",
+            "target_field": "ISSUER",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "TICKER",
+            "type": "default",
+            "value": "LLOYDS",
+            "target_field": "TICKER",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "CUSIP",
+            "ISIN",
+            "SEDOL",
+            "SECURITY_SUB_TYPE",
+            "INVESTMENT_MANAGER",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "MATURITY",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE_LEG_2",
+            "SECURITY_ID_TYPE",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "BUY_CURRENCY",
+            "SELL_CURRENCY",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "MKT_PRICE",
+            "MKT_VALUE_LOCAL",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "BUY_AMOUNT",
+            "SELL_AMOUNT",
+            "PRICE",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PRICE_DATE",
+            "PURPOSE",
+            "ROW_NUM"
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "Post Date",
+            "type": "format_date",
+            "format": "'%Y-%m-%d",
+            "method_to_call": "format_date"
+        }
+    ]
+}

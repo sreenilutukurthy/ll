@@ -1,0 +1,297 @@
+{
+    "vendor": "qbe",
+    "direct_mapping": [
+        {
+            "source_field": "Internal Security Identifier",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "Security Type / Asset Type",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {
+            "source_field": "Security Name",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Currency",
+            "target_field": "CURRENCY"
+        },
+        {
+            "source_field": "Maturity Date",
+            "target_field": "MATURITY"
+        },
+        {
+            "source_field": "Counterparty",
+            "target_field": "TRD_COUNTERPARTY"
+        },
+        {
+            "source_field": "Buy Currency",
+            "target_field": "BUY_CURRENCY"
+        },
+        {
+            "source_field": "Sell Currency",
+            "target_field": "SELL_CURRENCY"
+        },
+        {
+            "source_field": "Buy Amount",
+            "target_field": "BUY_AMOUNT"
+        },
+        {
+            "source_field": "Sell Amount",
+            "target_field": "SELL_AMOUNT"
+        },
+        {
+            "source_field": "Security Identifier Type",
+            "target_field": "SECURITY_ID_TYPE"
+        },
+        {
+            "source_field": "Month End Position Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Portfolio / Account",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Portfolio / Account Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "CIC Code",
+            "target_field": "CIC_CODE"
+        },
+        {
+            "source_field": "Month End Position Date",
+            "target_field": "PRICE_DATE"
+        },
+        {
+            "source_field": "Month End Value",
+            "target_field": "MKT_VALUE_LOCAL"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "CURRENCY",
+            "type": "process_forward_currency_priority",
+            "target_field": "CURRENCY",
+            "check_col": "CLIENT_SEC_TYPE",
+            "match_str": "FX Forward",
+            "buy_col": "Buy Currency",
+            "sell_col": "Sell Currency",
+            "fallback_col": "Currency",
+            "method_to_call": "process_forward_currency_priority"
+        }, 
+        {
+            "name": "POS_CUR_PAR",
+            "type": "process_pair_amount_sign",
+            "target_field": "POS_CUR_PAR",
+            "check_col": "CLIENT_SEC_TYPE",
+            "match_str": "FX Forward",
+            "currency_col": "CURRENCY",
+            "buy_curr_col": "Buy Currency",
+            "buy_amt_col": "Buy Amount",
+            "sell_amt_col": "Sell Amount",
+            "fallback_col_or_val": "L_Position Quantity / Face / Amount",
+            "transformed_sources": [
+                "CURRENCY",
+                "BUY_CURRENCY",
+                "BUY_AMOUNT",
+                "SELL_AMOUNT"
+            ],
+            "method_to_call": "process_pair_amount_sign"
+        }, 
+        {
+            "name": "POS_FACE",
+            "type": "process_pair_amount_sign",
+            "target_field": "POS_FACE",
+            "check_col": "CLIENT_SEC_TYPE",
+            "match_str": "FX Forward",
+            "currency_col": "CURRENCY",
+            "buy_curr_col": "Buy Currency",
+            "buy_amt_col": "Buy Amount",
+            "sell_amt_col": "Sell Amount",
+            "fallback_col_or_val": "L_Position Quantity / Face / Amount",
+            "transformed_sources": [
+                "CURRENCY",
+                "BUY_CURRENCY",
+                "BUY_AMOUNT",
+                "SELL_AMOUNT"
+            ],
+            "method_to_call": "process_pair_amount_sign"
+        }, 
+        {
+            "name": "POSITION_ID",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Internal Security Identifier",
+                "CURRENCY",
+                "Month End Position Date"
+            ],
+            "transformed_sources": ["CURRENCY"],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "LOT_ID",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Internal Security Identifier",
+                "CURRENCY",
+                "Month End Position Date",
+                "Position Quantity / Face / Amount"
+            ],
+            "transformed_sources": ["CURRENCY"],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Internal Security Identifier",
+                "CURRENCY",
+                "Month End Position Date",
+                "Position Quantity / Face / Amount"
+            ],
+            "transformed_sources": ["CURRENCY"],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "QBE",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "CUSIP",
+            "ISIN",
+            "SEDOL",
+            "SECURITY_SUB_TYPE",
+            "INVESTMENT_MANAGER",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "TICKER",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE_LEG_2",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "MKT_PRICE",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "PRICE",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID",
+            "ANNOUNCE_DT",
+            "NDF_TYPE",
+            "ROW_NUM"
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "Month End Position Date",
+            "type": "format_date",
+            "format": "%Y/%m/%d",
+            "method_to_call": "format_date"
+        },
+        {
+            "name": "Maturity Date",
+            "type": "format_date",
+            "format": "%Y/%m/%d",
+            "method_to_call": "format_date"
+        }
+    ]
+}

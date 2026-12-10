@@ -1,0 +1,245 @@
+{
+    "vendor": "jpmstatera",
+    "direct_mapping": [
+        {
+            "source_field": "CUSIP/ISIN",
+            "target_field": "CLIENT_ID"
+        },
+        {
+            "source_field": "Fund Name",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Currency",
+            "target_field": "CURRENCY"
+        },
+        {
+            "source_field": "As Of Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Account",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Account Name",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "Balance",
+            "target_field": "POS_CUR_PAR"
+        },
+        {
+            "source_field": "Balance",
+            "target_field": "POS_FACE"
+        },
+        {
+            "source_field": "As Of Date",
+            "target_field": "PRICE_DATE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "CUSIP",
+            "type": "length_check",
+            "source": "CUSIP/ISIN",
+            "target_len": 9,
+            "else_value": "",
+            "target_field": "CUSIP",
+            "method_to_call": "length_check_transform"
+        },
+        {
+            "name": "ISIN",
+            "type": "length_check",
+            "source": "CUSIP/ISIN",
+            "target_len": 12,
+            "else_value": "",
+            "target_field": "ISIN",
+            "method_to_call": "length_check_transform"
+        },
+        {
+            "name": "SECURITY_ID_TYPE",
+            "type": "length_routing",
+            "source": "CUSIP/ISIN",
+            "len_1": 9,
+            "len_2": 12,
+            "target_field": "SECURITY_ID_TYPE",
+            "method_to_call": "length_routing_transform"
+        },
+        {
+            "name": "Client Sec Type",
+            "type": "default",
+            "value": "MMF",
+            "target_field": "CLIENT_SEC_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Position ID",
+            "type": "concat",
+            "source": [
+                "Account",
+                "Account Name",
+                "CUSIP/ISIN",
+                "Currency",
+                "As Of Date"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Lot ID",
+            "type": "concat",
+            "source": [
+                "Account",
+                "Account Name",
+                "CUSIP/ISIN",
+                "Currency",
+                "As Of Date",
+                "Balance"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "jpmstatera",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Unique key",
+            "type": "concat",
+            "source": [
+                "Account",
+                "Account Name",
+                "CUSIP/ISIN",
+                "Currency",
+                "As Of Date",
+                "Balance"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "SEDOL",
+            "SECURITY_SUB_TYPE",
+            "INVESTMENT_MANAGER",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "MATURITY",
+            "TICKER",
+            "ISSUER",
+            "TRD_COUNTERPARTY",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "CIC_CODE",
+            "CIC_CODE_LEG_2",
+            "CURRENCY_PAY",
+            "CURRENCY_RCV",
+            "PAY_LEG",
+            "INDEX_NAME_PAY",
+            "REC_LEG",
+            "INDEX_NAME_RCV",
+            "SPREAD_REC",
+            "UNDERLYING_ID",
+            "SECURITY_ID_LEG1",
+            "SECURITY_ID_LEG2",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "BUY_CURRENCY",
+            "SELL_CURRENCY",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "MKT_PRICE",
+            "MKT_VALUE_LOCAL",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "MKT_VALUE_LOCAL_LEG2",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "BUY_AMOUNT",
+            "SELL_AMOUNT",
+            "PRICE",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID",
+            "ROW_NUM"
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "As Of Date",
+            "type": "format_date",
+            "format": "'%Y-%m-%d",
+            "method_to_call": "format_date"
+        }
+    ]
+}

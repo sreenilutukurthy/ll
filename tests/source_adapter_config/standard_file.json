@@ -1,0 +1,436 @@
+{
+    "standard_file": "Standard File",
+    "attributes": [
+        {
+            "name": "CLIENT_ID",
+            "type": "varchar",
+            "length": 60
+        },
+        {
+            "name": "CUSIP",
+            "type": "varchar",
+            "length": 9
+        },
+        {
+            "name": "ISIN",
+            "type": "varchar",
+            "length": 20
+        },
+        {
+            "name": "SEDOL",
+            "type": "varchar",
+            "length": 7
+        },
+        {
+            "name": "CLIENT_SEC_TYPE",
+            "type": "varchar",
+            "length": 20
+        },
+        {
+            "name": "SECURITY_SUB_TYPE",
+            "type": "varchar"
+        },
+        {
+            "name": "INVESTMENT_MANAGER",
+            "type": "varchar"
+        },
+        {
+            "name": "DESC_INSTMT",
+            "type": "varchar",
+            "length": 255
+        },
+        {
+            "name": "COUNTRY",
+            "type": "varchar",
+            "length": 2
+        },
+        {
+            "name": "CURRENCY",
+            "type": "varchar",
+            "length": 3
+        },
+        {
+            "name": "COUP_FREQ",
+            "type": "varchar",
+            "length": 1
+        },
+        {
+            "name": "COUPON",
+            "type": "float"
+        },
+        {
+            "name": "CPN_TYPE",
+            "type": "varchar"
+        },
+        {
+            "name": "ACCRUAL_DT",
+            "type": "date"
+        },
+        {
+            "name": "MATURITY",
+            "type": "date"
+        },
+        {
+            "name": "TICKER",
+            "type": "varchar",
+            "length": 16
+        },
+        {
+            "name": "PRICE_IN_PCT",
+            "type": "varchar",
+            "length": 1
+        },
+        {
+            "name": "DATE_CONV",
+            "type": "varchar"
+        },
+        {
+            "name": "REGISTRATION",
+            "type": "varchar"
+        },
+        {
+            "name": "AMORTIZING",
+            "type": "varchar"
+        },
+        {
+            "name": "ISSUER",
+            "type": "varchar",
+            "length": 60
+        },
+        {
+            "name": "ISSUER_LEI",
+            "type": "varchar",
+            "length": 60
+        },
+        {
+            "name": "INDEX_NAME",
+            "type": "varchar"
+        },
+        {
+            "name": "SPREAD",
+            "type": "float"
+        },
+        {
+            "name": "MUNI_FUNDING",
+            "type": "varchar"
+        },
+        {
+            "name": "CONVERTIBLE",
+            "type": "varchar",
+            "length": 1
+        },
+        {
+            "name": "COUP_PAY_DATE",
+            "type": "date"
+        },
+        {
+            "name": "ISSUE_DATE",
+            "type": "date"
+        },
+        {
+            "name": "IRS_TYPE",
+            "type": "varchar",
+            "length": 6
+        },
+        {
+            "name": "COUP_FREQ_PAY",
+            "type": "varchar"
+        },
+        {
+            "name": "COUP_FREQ_RCV",
+            "type": "varchar"
+        },
+        {
+            "name": "EFFECTIVE_DATE",
+            "type": "date"
+        },
+        {
+            "name": "FIXED_RATE",
+            "type": "float"
+        },
+        {
+            "name": "PMT_CAL_PAY",
+            "type": "varchar"
+        },
+        {
+            "name": "RESET_FREQUENCY_PAY",
+            "type": "varchar"
+        },
+        {
+            "name": "PMT_ADJ_METH_RCV",
+            "type": "varchar"
+        },
+        {
+            "name": "DATE_CONV_RCV",
+            "type": "varchar"
+        },
+        {
+            "name": "DAY_CONV_PAY",
+            "type": "varchar"
+        },
+        {
+            "name": "INITIAL_COUPON_PAY",
+            "type": "float"
+        },
+        {
+            "name": "SPREAD_PAY",
+            "type": "float"
+        },
+        {
+            "name": "EXCHANGE",
+            "type": "varchar"
+        },
+        {
+            "name": "TRD_COUNTERPARTY",
+            "type": "varchar"
+        },
+        {
+            "name": "CIC_CODE",
+            "type": ""
+        },
+        {
+            "name": "CIC_CODE_LEG_2",
+            "type": ""
+        },
+        {
+            "name": "SECURITY_ID_TYPE",
+            "type": "varchar",
+            "length": 20
+        },
+        {
+            "name": "CURRENCY_PAY",
+            "type": "varchar"
+        },
+        {
+            "name": "CURRENCY_RCV",
+            "type": "varchar"
+        },
+        {
+            "name": "PAY_LEG",
+            "type": "varchar"
+        },
+        {
+            "name": "INDEX_NAME_PAY",
+            "type": "varchar"
+        },
+        {
+            "name": "REC_LEG",
+            "type": "varchar"
+        },
+        {
+            "name": "INDEX_NAME_RCV",
+            "type": "varchar"
+        },
+        {
+            "name": "SPREAD_REC",
+            "type": "float"
+        },
+        {
+            "name": "UNDERLYING_ID",
+            "type": "varchar"
+        },
+        {
+            "name": "SECURITY_ID_LEG1",
+            "type": "varchar"
+        },
+        {
+            "name": "SECURITY_ID_LEG2",
+            "type": "varchar"
+        },
+        {
+            "name": "UPFRONT_AMT_PAY",
+            "type": "float"
+        },
+        {
+            "name": "UPFRONT_AMT_REC",
+            "type": "float"
+        },
+        {
+            "name": "BUY_CURRENCY",
+            "type": "varchar"
+        },
+        {
+            "name": "SELL_CURRENCY",
+            "type": "varchar"
+        },
+        {
+            "name": "LEG_TYPE",
+            "type": "varchar"
+        },
+        {
+            "name": "PUT_CALL",
+            "type": "varchar"
+        },
+        {
+            "name": "OPTION_STRIKE",
+            "type": "varchar"
+        },
+        {
+            "name": "POS_DATE",
+            "type": "date"
+        },
+        {
+            "name": "POSITION_ID",
+            "type": "varchar"
+        },
+        {
+            "name": "LOT_ID",
+            "type": ""
+        },
+        {
+            "name": "SOURCE_ACCOUNT_ID",
+            "type": "varchar",
+            "length": 60
+        },
+        {
+            "name": "SOURCE_PORTFOLIO_NAME",
+            "type": ""
+        },
+        {
+            "name": "POS_CUR_PAR",
+            "type": "float"
+        },
+        {
+            "name": "POS_FACE",
+            "type": "float"
+        },
+        {
+            "name": "MKT_PRICE",
+            "type": "float"
+        },
+        {
+            "name": "MKT_VALUE_LOCAL",
+            "type": "float"
+        },
+        {
+            "name": "ACCRUED_INT",
+            "type": "float"
+        },
+        {
+            "name": "MKT_VALUE_BASE",
+            "type": "float"
+        },
+        {
+            "name": "BASE_CURRENCY",
+            "type": "varchar",
+            "length": 3
+        },
+        {
+            "name": "BOOK_DATE",
+            "type": "date",
+            "length": 10
+        },
+        {
+            "name": "BOOK_FX_RATE",
+            "type": "float"
+        },
+        {
+            "name": "BOOK_PRICE",
+            "type": "float"
+        },
+        {
+            "name": "BOOK_TYPE",
+            "type": "varchar"
+        },
+        {
+            "name": "BOOK_VALUE",
+            "type": "float"
+        },
+        {
+            "name": "LOCAL_CONTRIBUTION",
+            "type": "varchar"
+        },
+        {
+            "name": "REMAINING_COMMITMENT",
+            "type": "varchar"
+        },
+        {
+            "name": "MKT_VALUE_LOCAL_LEG2",
+            "type": "varchar"
+        },
+        {
+            "name": "REPRESENTATION_TYPE",
+            "type": "varchar",
+            "length": 10
+        },
+        {
+            "name": "TRADE_DATE",
+            "type": "date"
+        },
+        {
+            "name": "SETTLE_DATE",
+            "type": "date"
+        },
+        {
+            "name": "NOTIONAL_AMOUNT_2",
+            "type": "float"
+        },
+        {
+            "name": "BUY_AMOUNT",
+            "type": "float"
+        },
+        {
+            "name": "SELL_AMOUNT",
+            "type": "float"
+        },
+        {
+            "name": "PRICE",
+            "type": "float"
+        },
+        {
+            "name": "PRICE2",
+            "type": "float"
+        },
+        {
+            "name": "PRICE_TYPE",
+            "type": "varchar"
+        },
+        {
+            "name": "PRICE_CURRENCY",
+            "type": "varchar"
+        },
+        {
+            "name": "PRICE_DATE",
+            "type": "date"
+        },
+        {
+            "name": "SOURCE",
+            "type": "varchar",
+            "length": 10
+        },
+        {
+            "name": "PURPOSE",
+            "type": "varchar",
+            "length": 10
+        },
+        {
+            "name": "SOURCE_FILE_NAME",
+            "type": "varchar",
+            "length": 255
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "varchar"
+        },
+        {
+            "name": "ROW_NUM",
+            "type": "varchar"
+        },
+        {
+            "name": "CONFIG_NAME",
+            "type": "varchar"
+        },
+        {
+            "name": "SOURCE_ORCHESTRATION_ID",
+            "type": "varchar"
+        },
+        {
+            "name": "ANNOUNCE_DT",
+            "type": "varchar"
+        },
+        {
+            "name": "NDF_TYPE",
+            "type": "varchar"
+        }
+    ]
+}

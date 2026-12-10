@@ -1,0 +1,294 @@
+{
+    "vendor": "paydenrygel",
+    "direct_mapping": [
+        {
+            "source_field": "Cusip",
+            "target_field": "CUSIP"
+        },
+        {
+            "source_field": "ISIN",
+            "target_field": "ISIN"
+        },
+        {
+            "source_field": "SEDOL",
+            "target_field": "SEDOL"
+        },
+        {
+            "source_field": "Security Type",
+            "target_field": "CLIENT_SEC_TYPE"
+        },
+        {
+            "source_field": "Security title",
+            "target_field": "DESC_INSTMT"
+        },
+        {
+            "source_field": "Currency (ISO Code)",
+            "target_field": "CURRENCY"
+        },
+        {
+            "source_field": "Maturity date",
+            "target_field": "MATURITY"
+        },
+        {
+            "source_field": "Issuer name",
+            "target_field": "TRD_COUNTERPARTY"
+        },
+        {
+            "source_field": "CIC",
+            "target_field": "CIC_CODE"
+        },
+        {
+            "source_field": "CIC",
+            "target_field": "CIC_CODE_LEG_2"
+        },
+        {
+            "source_field": "ID code type",
+            "target_field": "SECURITY_ID_TYPE"
+        },
+        {
+            "source_field": "Currency (ISO Code)",
+            "target_field": "CURRENCY_PAY"
+        },
+        {
+            "source_field": "Currency (ISO Code)",
+            "target_field": "CURRENCY_RCV"
+        },
+        {
+            "source_field": "Pay Leg rate / index",
+            "target_field": "INDEX_NAME_PAY"
+        },
+        {
+            "source_field": "UNDERLYING Sec",
+            "target_field": "UNDERLYING_ID"
+        },
+        {
+            "source_field": "ID code",
+            "target_field": "SECURITY_ID_LEG1"
+        },
+        {
+            "source_field": "ID code",
+            "target_field": "SECURITY_ID_LEG2"
+        },
+        {
+            "source_field": "FX Buy Currency",
+            "target_field": "BUY_CURRENCY"
+        },
+        {
+            "source_field": "FX Sell Currency",
+            "target_field": "SELL_CURRENCY"
+        },
+        {
+            "source_field": "Option Type",
+            "target_field": "PUT_CALL"
+        },
+        {
+            "source_field": "STRIKE PX",
+            "target_field": "OPTION_STRIKE"
+        },
+        {
+            "source_field": "As of Date",
+            "target_field": "POS_DATE"
+        },
+        {
+            "source_field": "Portfolio",
+            "target_field": "SOURCE_ACCOUNT_ID"
+        },
+        {
+            "source_field": "Portfolio Account",
+            "target_field": "SOURCE_PORTFOLIO_NAME"
+        },
+        {
+            "source_field": "Unit Solvency II price",
+            "target_field": "MKT_PRICE"
+        },
+        {
+            "source_field": "Local Market Value",
+            "target_field": "MKT_VALUE_LOCAL"
+        },
+        {
+            "source_field": "Local Market Value",
+            "target_field": "MKT_VALUE_LOCAL_LEG2"
+        },
+        {
+            "source_field": "FX Buy Amount",
+            "target_field": "BUY_AMOUNT"
+        },
+        {
+            "source_field": "FX Sell Amount",
+            "target_field": "SELL_AMOUNT"
+        },
+        {
+            "source_field": "Unit Solvency II price",
+            "target_field": "PRICE"
+        },
+        {
+            "source_field": "Month End Position Date",
+            "target_field": "PRICE_DATE"
+        }
+    ],
+    "transform_mapping": [
+        {
+            "name": "CLIENT_ID",
+            "type": "conditional",
+            "source": "Security Type / Asset Type",
+            "operator": "like",
+            "if_then": {"FX Forwards":"Internal Security Identifier 2"},
+            "else_value": "Internal Security Identifier",
+            "target_field": "CLIENT_ID",
+            "method_to_call": "conditional_transform"
+        },
+        {
+            "name": "POSITION_ID",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Currency",
+                "Month End Position Date"
+            ],
+            "sep": "_",
+            "target_field": "POSITION_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "LOT_ID",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Currency",
+                "Month End Position Date",
+                "Position Quantity / Face / Amount"
+            ],
+            "sep": "_",
+            "target_field": "LOT_ID",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "UNIQUE_KEY",
+            "type": "concat",
+            "source": [
+                "Portfolio / Account",
+                "Portfolio / Account Name",
+                "Currency",
+                "Month End Position Date",
+                "Position Quantity / Face / Amount"
+            ],
+            "sep": "_",
+            "target_field": "UNIQUE_KEY",
+            "method_to_call": "concat_transform"
+        },
+        {
+            "name": "Source",
+            "type": "default",
+            "value": "paydnrygel",
+            "target_field": "SOURCE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "Representation type",
+            "type": "default",
+            "value": "SINGLE",
+            "target_field": "REPRESENTATION_TYPE",
+            "method_to_call": "default_transform"
+        },
+        {
+            "name": "source_file_name",
+            "type": "source_file_name",
+            "target_field": "SOURCE_FILE_NAME",
+            "method_to_call": "source_file_name"
+        }
+    ],
+    "validation_rules": {
+        "unique_value_checks": [
+            "customer_id",
+            "src_cust_id"
+        ],
+        "mandatory_field_checks": [
+            "customer_id",
+            "first_name",
+            "registration_date"
+        ]
+    },
+    "unmapped": {
+        "unmapped_fields": [
+            "SECURITY_SUB_TYPE",
+            "INVESTMENT_MANAGER",
+            "COUNTRY",
+            "COUP_FREQ",
+            "COUPON",
+            "CPN_TYPE",
+            "ACCRUAL_DT",
+            "TICKER",
+            "PRICE_IN_PCT",
+            "DATE_CONV",
+            "REGISTRATION",
+            "AMORTIZING",
+            "ISSUER",
+            "ISSUER_LEI",
+            "INDEX_NAME",
+            "SPREAD",
+            "MUNI_FUNDING",
+            "CONVERTIBLE",
+            "COUP_PAY_DATE",
+            "ISSUE_DATE",
+            "IRS_TYPE",
+            "COUP_FREQ_PAY",
+            "COUP_FREQ_RCV",
+            "EFFECTIVE_DATE",
+            "FIXED_RATE",
+            "PMT_CAL_PAY",
+            "RESET_FREQUENCY_PAY",
+            "PMT_ADJ_METH_RCV",
+            "DATE_CONV_RCV",
+            "DAY_CONV_PAY",
+            "INITIAL_COUPON_PAY",
+            "SPREAD_PAY",
+            "EXCHANGE",
+            "SPREAD_REC",
+            "UPFRONT_AMT_PAY",
+            "UPFRONT_AMT_REC",
+            "LEG_TYPE",
+            "PUT_CALL",
+            "OPTION_STRIKE",
+            "ACCRUED_INT",
+            "MKT_VALUE_BASE",
+            "BASE_CURRENCY",
+            "BOOK_DATE",
+            "BOOK_FX_RATE",
+            "BOOK_PRICE",
+            "BOOK_TYPE",
+            "BOOK_VALUE",
+            "LOCAL_CONTRIBUTION",
+            "REMAINING_COMMITMENT",
+            "TRADE_DATE",
+            "SETTLE_DATE",
+            "NOTIONAL_AMOUNT_2",
+            "PRICE2",
+            "PRICE_TYPE",
+            "PRICE_CURRENCY",
+            "PURPOSE",
+            "CONFIG_NAME",
+            "SOURCE_ORCHESTRATION_ID",
+            "NDF_TYPE",
+            "ANNOUNCE_DT",
+            "POS_CUR_PAR",
+            "POS_FACE",
+            "ROW_NUM"
+        ]
+    },
+    "format_fields": [
+        {
+            "name": "Month End Position Date",
+            "type": "format_date",
+            "format": "'%d-%m-%Y",
+            "method_to_call": "format_date"
+        },
+        {
+            "name": "Maturity Date",
+            "type": "format_date",
+            "format": "'%d-%m-%Y",
+            "method_to_call": "format_date"
+        }
+    ]
+}
